@@ -6,6 +6,8 @@ using UnityEngine.UI;
 using UnityEngine.Networking;
 using System.Collections;
 using System.Text;
+using System.Text.RegularExpressions;
+using UnityEngine.SceneManagement;
 
 namespace SimpleTwineDialogue
 {
@@ -51,6 +53,16 @@ namespace SimpleTwineDialogue
         int myChoices = 0;
         public TextMeshProUGUI myChoiceCounterUI;
 
+        [Header("Estilo del texto")]
+        [Tooltip("Narración en cursiva (los diálogos quedan en letra normal)")]
+        public bool narracionEnCursiva = true;
+        public Color colorNarracion = new Color(0.72f, 0.72f, 0.72f, 1f);
+        public Color colorDialogo = Color.white;
+
+        [Header("Finales")]
+        // Escena a la que vuelve el botón "Volver al menú" en los finales
+        public string escenaMenu = "MainMenu";
+
         [Header("File Loading")]
         // Toggle between web and local file loading
         public bool loadFromWeb;
@@ -75,6 +87,9 @@ namespace SimpleTwineDialogue
         // Title of the currently displayed passage
         private string currentPassageTitle;
 
+        // Se dispara cada vez que se muestra un passage (lo usa PersonajesManager)
+        public event System.Action<TweeParser.Passage> OnPassageDisplayed;
+
         /// <summary>
         /// Initialize the text adventure and start loading the Twee file
         /// </summary>
@@ -98,7 +113,7 @@ namespace SimpleTwineDialogue
         {
             DisplayPassage(choiceTitle);
             myChoices += 1;
-            myChoiceCounterUI.text = "Choices made: " + myChoices.ToString();
+            myChoiceCounterUI.text = "Decisiones: " + myChoices.ToString();
         }
 
         /// <summary>
@@ -243,7 +258,11 @@ namespace SimpleTwineDialogue
 
             // Display passage text
             currentPassageTitle = passageTitle;
-            passageText.text = passage.Body;
+            var final = FinalesData.Buscar(passageTitle);
+            string cuerpo = passage.Body;
+            // En los finales, el título del final no va en el texto: sale en la pantalla de final
+            if (final != null) cuerpo = bloqueFinal.Replace(cuerpo, "").TrimEnd();
+            passageText.text = EstilizarDialogos(FormatearHarlowe(cuerpo));
 
             // Create choice buttons using ParsedChoices (handles all link formats automatically)
             foreach (var choice in passage.ParsedChoices)
@@ -258,11 +277,53 @@ namespace SimpleTwineDialogue
                 choiceButton.onClick.AddListener(() => OnChoiceSelected(targetPassage, passage.Body));
             }
 
+            // Final (sin opciones): botones para reiniciar o volver al menú
+            if (passage.ParsedChoices.Count == 0 && final != null)
+            {
+                bool esNuevo = FinalesData.Desbloquear(final);
+                CrearBoton("Continuar", () =>
+                {
+                    var pantalla = FindFirstObjectByType<PantallaFinal>(FindObjectsInactive.Include);
+                    if (pantalla != null) pantalla.Mostrar(final, esNuevo, Reiniciar);
+                    else Reiniciar();
+                });
+            }
+            else if (passage.ParsedChoices.Count == 0)
+            {
+                CrearBoton("Volver a empezar", () =>
+                {
+                    myChoices = 0;
+                    if (myChoiceCounterUI != null) myChoiceCounterUI.text = "Decisiones: 0";
+                    DisplayPassage("Start");
+                });
+                CrearBoton("Volver al menú", () =>
+                {
+                    Time.timeScale = 1;
+                    SceneManager.LoadScene(escenaMenu);
+                });
+            }
+
             // Load and display images
             foreach (var imageFileName in passage.Images)
             {
                 StartCoroutine(LoadImage(imageFileName));
             }
+
+            // Volver el texto arriba del todo al cambiar de passage
+            var scroll = passageText.GetComponentInParent<ScrollRect>();
+            if (scroll != null)
+            {
+                Canvas.ForceUpdateCanvases();
+                scroll.verticalNormalizedPosition = 1f;
+            }
+
+            // Avisar a personajes y fondos (si uno falla, los demás igual se actualizan)
+            if (OnPassageDisplayed != null)
+                foreach (System.Action<TweeParser.Passage> h in OnPassageDisplayed.GetInvocationList())
+                {
+                    try { h(passage); }
+                    catch (System.Exception e) { Debug.LogException(e); }
+                }
         }
 
         /// <summary>
@@ -302,6 +363,70 @@ namespace SimpleTwineDialogue
                         }
                     }
                 }
+        }
+
+        // Vuelve al inicio de la historia
+        public void Reiniciar()
+        {
+            myChoices = 0;
+            if (myChoiceCounterUI != null) myChoiceCounterUI.text = "Decisiones: 0";
+            DisplayPassage("Start");
+        }
+
+        // El bloque (text-style: "...")[FINAL ...] de Harlowe
+        static readonly Regex bloqueFinal = new Regex(@"\(text-style:\s*""[^""]*""\)\[\s*FINAL[^\]]*\]");
+
+        void CrearBoton(string texto, UnityEngine.Events.UnityAction accion)
+        {
+            var b = Instantiate(choiceButtonPrefab, choiceButtonContainer);
+            b.GetComponentInChildren<TextMeshProUGUI>().text = texto;
+            b.onClick.AddListener(accion);
+        }
+
+        // Convierte los efectos de texto de Harlowe, que Unity no entiende, en formato de TextMeshPro
+        // (text-style: "fadeinout")[texto]  ->  texto en negrita
+        // (text-style: "sway")[texto]       ->  texto en cursiva
+        static readonly Regex harloweEstilo = new Regex(@"\(text-style:\s*""(?<estilo>[^""]*)""\)\[(?<texto>[^\]]*)\]");
+        static string FormatearHarlowe(string texto)
+        {
+            return harloweEstilo.Replace(texto, m =>
+                m.Groups["estilo"].Value == "fadeinout"
+                    ? "<b>" + m.Groups["texto"].Value + "</b>"
+                    : "<i>" + m.Groups["texto"].Value + "</i>");
+        }
+
+        // Narración y diálogos con estilos distintos.
+        // Un párrafo que empieza con raya (—) es diálogo; dentro de él, lo que va entre rayas
+        // después de lo dicho ("—propone Azrael—") es narración.
+        string EstilizarDialogos(string texto)
+        {
+            string cNar = "#" + ColorUtility.ToHtmlStringRGB(colorNarracion);
+            string cDia = "#" + ColorUtility.ToHtmlStringRGB(colorDialogo);
+            string Narr(string t) => string.IsNullOrWhiteSpace(t) ? t :
+                "<color=" + cNar + ">" + (narracionEnCursiva ? "<i>" + t + "</i>" : t) + "</color>";
+            string Dial(string t) => "<color=" + cDia + ">" + t + "</color>";
+
+            var lineas = texto.Split('\n');
+            for (int i = 0; i < lineas.Length; i++)
+            {
+                string l = lineas[i];
+                string limpio = l.TrimStart();
+                if (limpio.Length == 0) continue;
+                if (limpio.StartsWith("<b>")) continue;          // títulos de finales, etc.
+                if (!limpio.StartsWith("—")) { lineas[i] = Narr(l); continue; }
+
+                // diálogo: partes separadas por rayas -> dicho / narración / dicho ...
+                var partes = limpio.Substring(1).Split('—');
+                var sb = new StringBuilder();
+                for (int k = 0; k < partes.Length; k++)
+                {
+                    bool esDicho = k % 2 == 0;
+                    string raya = "—";
+                    sb.Append(esDicho ? Dial(raya + partes[k]) : Narr(raya + partes[k]));
+                }
+                lineas[i] = sb.ToString();
+            }
+            return string.Join("\n", lineas);
         }
 
         // Clear out the button choices to make room for the new ones.

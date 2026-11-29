@@ -12,7 +12,7 @@ Narrativa prom 2
 }
 
 
-:: Aceptar Apuesta {"position":"1450,1700","size":"100,100"}
+:: Aceptar Apuesta [pablo azrael fondo-vacio-blanco] {"position":"1450,1700","size":"100,100"}
 —Acepto, pero solo si yo elijo el juego —dice Pablo con firmeza.  
 
 —Perfecto, ¿cuál juego quie...? —Azrael es interrumpido abruptamente
@@ -34,7 +34,7 @@ Entonces, Azrael levanta su mano y, de repente, aparece una moneda en su palma, 
 [[Cruz]]
 
 
-:: Acercamiento a la cueva más profunda {"position":"2550,1300","size":"100,100"}
+:: Acercamiento a la cueva más profunda [pablo espantapajaros fondo-bosque] {"position":"2550,1300","size":"100,100"}
 Pablo sigue al espantapájaros hasta el límite del bosque. 
 
 Allí encuentra una entrada estrecha entre raíces retorcidas y árboles negros. 
@@ -52,7 +52,7 @@ Comprende que no encontrará una salida real mientras siga huyendo de sus recuer
 [[Adentrarse en la cueva->La prueba suprema]]
 
 
-:: Banquete Eterno {"position":"2050,1650","size":"100,100"}
+:: Banquete Eterno [pablo bruja fondo-cabana] {"position":"2050,1650","size":"100,100"}
 Pablo intenta aferrarse a la mesa en lugar de enfrentar al verdugo, estirando la mano temblorosa hacia el caldero para tomar un último trago que le impida sentir el filo de la guadaña.
 
 —¿Todavía quieres más consuelo? —ríe la bruja—. Si prefieres ser mi huésped antes que despertar, nadie te obligará a salir.
@@ -62,7 +62,7 @@ Pablo intenta aferrarse a la mesa en lugar de enfrentar al verdugo, estirando la
 [[Escupir las hierbas y mirar al espantapájaros->Verdad a Medias]]
 
 
-:: Cara {"position":"1450,1850","size":"100,100"}
+:: Cara [pablo azrael fondo-vacio-blanco] {"position":"1450,1850","size":"100,100"}
 Pablo elige cara. Azrael lanza la moneda al aire, la atrapa y al levantar la mano muestra el resultado: ha salido cara. Pablo ha ganado la apuesta. 
 
 —Bueno, un trato es un trato —dice Azrael guardando la moneda—. Te felicitaría, pero dudo que puedas disfrutar tu «victoria»
@@ -76,7 +76,7 @@ El vacío, antes blanco, se vuelve completamente negro de golpe.
 [[Continuar->Victoria]]
 
 
-:: Castigo {"position":"1150,2000","size":"100,100"}
+:: Castigo [pablo azrael fondo-vacio-blanco] {"position":"1150,2000","size":"100,100"}
 De repente, el demonio atraviesa el pecho de Pablo con su mano, pero no es un dolor físico lo que lo sacude. 
 
 Empieza a sentir como si le arrancaran algo desde lo más profundo de su ser. 
@@ -88,13 +88,13 @@ Cuando Azrael retira la mano, Pablo ya no se siente igual.
 [[Intentar levantarse->Final: Cascarón Vacío]]
 
 
-:: Cautela {"position":"1150,500","size":"100,100"}
+:: Cautela [pablo fondo-claro] {"position":"1150,500","size":"100,100"}
 Pablo lo piensa y decide no adentrarse en el bosque. Y en su lugar, busca en la clara algo para aliviar su malestar. 
 
 [[Buscar plantas medicinales ->Secuelas]]
 
 
-:: Charla {"position":"1450,1400","size":"100,100"}
+:: Charla [pablo azrael fondo-vacio-blanco] {"position":"1450,1400","size":"100,100"}
 El extraño toma la palabra:   
 
 —Veo que estás perdido. Todo tu cuerpo parece haberse rendido si has terminado aquí... Me llamo Azrael. Es un gusto.
@@ -110,7 +110,7 @@ El extraño toma la palabra:
 [[Preguntar cómo puede ayudarlo->La Apuesta]]
 
 
-:: Confrontación de la Culpa {"position":"2650,1600","size":"100,100"}
+:: Confrontación de la Culpa [pablo fondo-cueva] {"position":"2650,1600","size":"100,100"}
 —¡No pude salvarte! ¡Si salía me habrían matado a mí también! —grita Pablo con la garganta desgarrada.
 
 Al escuchar sus excusas, la criatura de sombra ruge con más fuerza, alimentándose de su negación, y lo golpea contra la pared de piedra de la cueva. 
@@ -122,7 +122,7 @@ Con el labio ensangrentado, mira el frasco de medicina y el relicario en el suel
 [[Dejar las excusas, soltar la medicina y sostener el relicario->La recompensa]]
 
 
-:: Consuelo Doloso {"position":"1850,1500","size":"100,100"}
+:: Consuelo Doloso [pablo bruja fondo-cabana] {"position":"1850,1500","size":"100,100"}
 —Ven, siéntate —repite la bruja acercándole un cuenco humeante.  
 
 Exhausto hasta el límite, Pablo acepta la invitación. 
@@ -140,7 +140,7 @@ Se siente extasiado; cada vez que un bucle de recuerdos y remordimientos amenaza
 [[Apartar el plato al notar que su cuerpo se entumece->El Pesar]]
 
 
-:: Continuacion {"position":"1900,650","size":"100,100"}
+:: Continuacion [pablo fondo-bosque] {"position":"1900,650","size":"100,100"}
 La voz vuelve a hablarle con serenidad pero con firmeza:  
 
 —Escúchame bien, Pablo. Sé que todo se ve mal ahora mismo, pero todavía hay una oportunidad de salvarte. Solo prométeme que no te vas a asustar con lo que verás adelante.
@@ -148,7 +148,7 @@ La voz vuelve a hablarle con serenidad pero con firmeza:
 [[Internarse entre los árboles->El Bosque]]
 
 
-:: Cruz {"position":"1150,1850","size":"100,100"}
+:: Cruz [pablo azrael fondo-vacio-blanco] {"position":"1150,1850","size":"100,100"}
 Pablo elige cruz. Azrael lanza la moneda al aire, la atrapa de un golpe y, al levantar la mano, revela el resultado: ha salido cara. Pablo ha perdido.  
 
 —¡Bien, bien! ¡Es hora de reclamar mi recompensa! —exclama Azrael con la alegría de un auténtico as del juego.
@@ -164,7 +164,7 @@ Pablo retrocede un paso e intenta negociar:
 [[Suplicar una última tirada a cambio de su alma->Ultima Moneda]]
 
 
-:: Deriva en el Vacío {"position":"1150,1400","size":"100,100"}
+:: Deriva en el Vacío [pablo fondo-vacio-blanco] {"position":"1150,1400","size":"100,100"}
 Pablo intenta avanzar por su cuenta para buscar una salida, pero en aquel espacio no existen los puntos de referencia. 
 
 Cada paso lo deja exactamente en el mismo sitio. De forma abrupta, el silencio se rompe y las voces de la guerra comienzan a regresar con el doble de violencia.
@@ -176,7 +176,7 @@ Siente que sus piernas se entumecen hasta volverse de piedra. Por más que inten
 [[Cerrar los ojos y rendirse al vacío->Final: Prisión de Silencio]]
 
 
-:: Ecos del Camarada {"position":"2950,1300","size":"100,100"}
+:: Ecos del Camarada [pablo espantapajaros fondo-trinchera] {"position":"2950,1300","size":"100,100"}
 Pablo se abre paso entre el humo y se arrodilla junto a su compañero caído.
 
 Al tomarlo de los hombros, el uniforme del soldado se transforma en harapos de paja y tela vieja: tiene frente a sí al espantapájaros, quien deposita un relicario manchado de barro en la palma de su mano.
@@ -188,7 +188,7 @@ Al tomarlo de los hombros, el uniforme del soldado se transforma en harapos de p
 [[Seguir al espantapájaros hacia el límite del bosque->Acercamiento a la cueva más profunda]]
 
 
-:: El Bosque {"position":"2050,650","size":"100,100"}
+:: El Bosque [pablo fondo-bosque] {"position":"2050,650","size":"100,100"}
 El suelo parece distorsionarse y ondularse por sí solo hasta que la espesura del bosque termina tragándose a Pablo por completo.  
 
 —¿Dónde estoy? ¿Cómo llegué a...?
@@ -200,7 +200,7 @@ El suelo parece distorsionarse y ondularse por sí solo hasta que la espesura de
 [[Avanzar por el sendero retorcido->Las Siluetas]]
 
 
-:: El Camino de Regreso {"position":"2450,1750","size":"100,100"}
+:: El Camino de Regreso [pablo fondo-bosque] {"position":"2450,1750","size":"100,100"}
 Consciente de que este mundo es el reflejo de sus adicciones y remordimientos, Pablo corre hacia la salida mientras el bosque onírico comienza a colapsar a sus espaldas.
 
 Sin embargo, el síndrome de abstinencia de su cuerpo físico sacude todo el entorno con violencia, haciendo brotar de la tierra una última ilusión: una dosis perfecta de «medicina» que promete apagar el dolor del despertar y dejarlo flotando en una paz tibia.   
@@ -214,7 +214,7 @@ Debe decidir antes de que el umbral entre el sueño y la vigilia se cierre por c
 [[Patear el frasco y cruzar el umbral hacia el dolor real->Resurreccion]]
 
 
-:: El Desconocido {"position":"1450,1250","size":"100,100"}
+:: El Desconocido [pablo azrael fondo-vacio-blanco] {"position":"1450,1250","size":"100,100"}
 Los pasos se acercan más y más hasta que alguien se coloca justo al lado de Pablo. 
 
 No puede creer lo que ve: es una figura de baja estatura, con la piel completamente rojo carmesí, unos cuernos amarillos, chaleco negro con corbatín rojo y una gran sonrisa que aparenta no tener malas intenciones.  
@@ -224,7 +224,7 @@ Sin embargo, su aspecto deja claro que se trata de un demonio. Aun así, hay alg
 [[Esperar a que hable->Charla]]
 
 
-:: El Granero {"position":"2050,1200","size":"100,100"}
+:: El Granero [pablo espantapajaros fondo-granero] {"position":"2050,1200","size":"100,100"}
 Desconfiando de la luz de la casa, Pablo se desliza hacia el granero entreabierto y se oculta tras unos fardos de heno podrido. Afuera, los pasos pesados del espantapájaros se detienen frente a la entrada.
 
 Al mirar alrededor, Pablo descubre que las estanterías del granero están llenas de frascos polvorientos con el mismo brebaje oscuro que solía consumir para olvidar. Al mismo tiempo, escucha la voz del espantapájaros hablándole desde el otro lado de la madera:
@@ -236,7 +236,7 @@ Al mirar alrededor, Pablo descubre que las estanterías del granero están llena
 [[Entrar por la puerta trasera hacia la cocina de la casa->Refugio de la Bruja]]
 
 
-:: El Pesar {"position":"2050,1500","size":"100,100"}
+:: El Pesar [pablo bruja fondo-cabana] {"position":"2050,1500","size":"100,100"}
 —Bien, creo que ya estás listo —murmura la bruja cambiando su tono dulce por uno glacial.   
 
 Después de una hora comiendo sin parar, Pablo, atrapado entre el adormecimiento y la tristeza, se siente tan pesado e hinchado que apenas puede moverse de la silla. 
@@ -252,7 +252,7 @@ La puerta principal se abre de golpe y el espantapájaros entra en la sala, alza
 [[Intentar levantarse pese al entumecimiento->Banquete Eterno]]
 
 
-:: El Vacío Blanco {"position":"1450,1100","size":"100,100"}
+:: El Vacío Blanco [pablo fondo-vacio-blanco] {"position":"1450,1100","size":"100,100"}
 Por alguna razón, no ve absolutamente nada. Pablo se encuentra suspendido en una especie de vacío blanco, pero lo más extraño es que no le importa estar allí. 
 
 Aquel lugar hace que no sienta nada: ningún sonido, ningún dolor, ningún remordimiento. Ni siquiera se siente dentro de su propio cuerpo.  
@@ -262,13 +262,13 @@ Al menos, hasta que empieza a escuchar el eco seco de unos pasos acercándose de
 [[Voltearse hacia los pasos->El Desconocido]]
 
 
-:: Emboscada en la Niebla {"position":"2350,750","size":"100,100"}
+:: Emboscada en la Niebla [pablo fondo-bosque] {"position":"2350,750","size":"100,100"}
 Pablo se desvía del sendero para pedir ayuda a aquellas figuras, pero cuando se acerca lo suficiente, la niebla se disipa y descubre con horror que no son personas: son monstruos deformes hechos de barro, vendas ensangrentadas y metralla que se abalanzan sobre él.   
 
 [[Huir despavorido entre los árboles->Persecucion]]
 
 
-:: Enfrentar {"position":"2650,550","size":"100,100"}
+:: Enfrentar [pablo fondo-trinchera] {"position":"2650,550","size":"100,100"}
 Pablo frena en seco, aprieta los puños y se voltea para encarar a las siluetas que lo perseguían. 
 
 En el instante en que fija la mirada en ellas, el bosque entero se desmorona como un decorado de papel y Pablo se ve transportado de golpe a lo que parece ser un antiguo campo de batalla.   
@@ -278,7 +278,7 @@ El estruendo de los morteros y el olor a tierra quemada inundan el aire.
 [[Mirar alrededor entre el humo->Trinchera de Ceniza]]
 
 
-:: Escucharla {"position":"1600,650","size":"100,100"}
+:: Escucharla [pablo fondo-bosque] {"position":"1600,650","size":"100,100"}
 Pablo decide hacer un esfuerzo y prestar atención a la voz de su camarada. 
 
 Poco a poco, el resto de los gritos distorsionados se van callando en su cabeza, permitiéndole recuperar el aliento y sentir un leve alivio en medio de la tormenta mental.  
@@ -286,7 +286,7 @@ Poco a poco, el resto de los gritos distorsionados se van callando en su cabeza,
 [[Dejarse guiar por la voz->La Voz Guia]]
 
 
-:: Final: Asfixia en la Niebla {"position":"2750,1100","size":"100,100"}
+:: Final: Asfixia en la Niebla [fondo-pantano] {"position":"2750,1100","size":"100,100"}
 Agotado de huir tanto en la vida real como en sus sueños, Pablo suelta los brazos y deja de luchar contra la ciénaga. El barro frío termina por cubrirle el rostro, apagando el sonido de los monstruos y la voz de su camarada.
 
 Su mente se rinde al agotamiento absoluto, quedando sepultada bajo el peso de todo aquello que nunca se atrevió a mirar de frente.
@@ -294,7 +294,7 @@ Su mente se rinde al agotamiento absoluto, quedando sepultada bajo el peso de to
 (text-style: "fadeinout")[FINAL 5: ASFIXIA EN LA NIEBLA — Corriste hasta quedarte sin aliento en lugar de enfrentar a tus fantasmas. Fin del juego.]
 
 
-:: Final: Cascarón Vacío {"position":"1150,2150","size":"100,100"}
+:: Final: Cascarón Vacío [fondo-vacio-negro] {"position":"1150,2150","size":"100,100"}
 Por alguna razón, a Pablo ya no le importa haber perdido. 
 
 En aquel espacio infinito, sus pensamientos y las voces regresan, resonando como ecos lejanos que se pierden en la nada.   
@@ -304,7 +304,7 @@ Lo que alguna vez fue un soldado que luchó por sobrevivir ahora se ha reducido 
 (text-style: "fadeinout")[FINAL 3: CASCARÓN VACÍO — Dejaste tu destino al azar y perdiste lo último que te mantenía humano. Fin del juego.]
 
 
-:: Final: Deserción Eterna {"position":"3100,550","size":"100,100"}
+:: Final: Deserción Eterna [fondo-trinchera] {"position":"3100,550","size":"100,100"}
 Incapaz de perdonarse ni de cambiar su reacción ante el terror, Pablo permanece encogido contra el muro mientras el campo de batalla se reinicia una y otra vez a su alrededor. 
 
 La explosión, el grito y el silencio posterior se convierten en un bucle infinito del que su mente ya no intenta escapar.
@@ -312,7 +312,7 @@ La explosión, el grito y el silencio posterior se convierten en un bucle infini
 (text-style: "fadeinout")[FINAL 6: DESERCIÓN ETERNA — Quedaste atrapado para siempre en el segundo exacto de tu mayor remordimiento. Fin del juego.]
 
 
-:: Final: El Huésped de la Bruja {"position":"2050,1800","size":"100,100"}
+:: Final: El Huésped de la Bruja [fondo-cabana] {"position":"2050,1800","size":"100,100"}
 Pablo bebe hasta la última gota del brebaje oscuro. El espantapájaros baja su guadaña y se desvanece en las sombras, pues ya no queda ninguna chispa de rebeldía que cortar.
 
 Atrapado en el calor asfixiante de aquella cabaña ilusoria, Pablo pasa el resto de su existencia adormecido frente a la mesa, devorando una medicina amarga que apaga su dolor pero lo condena a no despertar jamás en el mundo real.
@@ -320,7 +320,7 @@ Atrapado en el calor asfixiante de aquella cabaña ilusoria, Pablo pasa el resto
 (text-style: "fadeinout")[FINAL 4: EL HUÉSPED DE LA BRUJA — Preferiste la anestesia eterna antes que la herida de la realidad. Fin del juego.]
 
 
-:: Final: El Sueño Dorado {"position":"2350,2050","size":"100,100"}
+:: Final: El Sueño Dorado [fondo-bosque] {"position":"2350,2050","size":"100,100"}
 La mente de Pablo se apaga lentamente bajo el efecto de la sobredosis que eligió conservar. 
 
 Aunque había logrado comprender su culpa en la cueva, el miedo a enfrentar la realidad sobria terminó venciéndolo en el último paso.  
@@ -330,7 +330,7 @@ Queda atrapado para siempre en el bosque alucinógeno, soñando una paz ficticia
 (text-style: "fadeinout")[FINAL 7: EL SUEÑO DORADO — Encontraste la verdad, pero elegiste la mentira en el último umbral. Fin del juego.]
 
 
-:: Final: Prisión de Silencio {"position":"1150,1250","size":"100,100"}
+:: Final: Prisión de Silencio [fondo-vacio-blanco] {"position":"1150,1250","size":"100,100"}
 Al negarse tanto a escuchar a su conciencia como a arriesgarse a salir del limbo, la mente de Pablo termina por clausurarse por completo. 
 
 Permanece atrapado en aquel vacío blanco, a solas con el eco incesante de las voces que tanto quiso evitar.   
@@ -340,7 +340,7 @@ En el mundo real, su cuerpo nunca sale del coma. Aquí dentro, Pablo ya ni siqui
 (text-style: "fadeinout")[FINAL 1: PRISIÓN DE SILENCIO — Huiste de toda decisión hasta quedar atrapado fuera del tiempo. Fin del juego.]
 
 
-:: Final: Sombra sin Pasado {"position":"850,1700","size":"100,100"}
+:: Final: Sombra sin Pasado [fondo-cuarto] {"position":"850,1700","size":"100,100"}
 Pablo abre los ojos en su habitación.
 
 Las voces han desaparecido tal como el demonio prometió, pero con ellas también se ha ido cualquier rastro de quién era.
@@ -352,7 +352,7 @@ Libre de culpa pero despojado de su propia identidad, Pablo continúa viviendo e
 (text-style: "fadeinout")[FINAL 2: SOMBRA SIN PASADO — Borraste tu dolor a cambio de olvidar quién eras. Fin del juego.]
 
 
-:: Ignorarla {"position":"1450,800","size":"100,100"}
+:: Ignorarla [pablo fondo-bosque] {"position":"1450,800","size":"100,100"}
 Pablo decide no escuchar a la voz; se convence de que solo es otra de las muchas alucinaciones que le están comiendo la cabeza.
 
 De manera errática, trata de escapar corriendo sin fijarse hacia dónde va, intentando dejar atrás los gritos que resuenan en su interior.   
@@ -360,13 +360,13 @@ De manera errática, trata de escapar corriendo sin fijarse hacia dónde va, int
 [[Correr sin rumbo fijo->Locura]]
 
 
-:: Intoxicación {"position":"1000,500","size":"100,100"}
+:: Intoxicación [pablo fondo-claro] {"position":"1000,500","size":"100,100"}
 Pablo intenta ponerse de pie, pero sufre un intenso mareo, que lo hace tambalear.  Cuando logra recompenerse, escucha vagamente una voz proveniente del bosque que le ofrece ayudarlo.
 
 [[Rechazar ayuda ->Cautela]]
 
 
-:: La Apuesta {"position":"1450,1550","size":"100,100"}
+:: La Apuesta [pablo azrael fondo-vacio-blanco] {"position":"1450,1550","size":"100,100"}
 —Es muy simple: solo quiero que juguemos un poco. Hagamos una apuesta —propone Azrael con una sonrisa afilada.  
 
 —¿Por qué? ¿Qué piensas ganar?
@@ -384,7 +384,7 @@ Además, ya estás condenado de todos modos; tampoco es que te queden muchas opc
 [[Rechazar Apuesta]]
 
 
-:: La Granja {"position":"1650,1200","size":"100,100"}
+:: La Granja [pablo fondo-granja] {"position":"1650,1200","size":"100,100"}
 En medio de la oscuridad absoluta, Pablo distingue a lo lejos un punto de luz y decide recorrer el sendero cubierto de ramas secas que le ocasionan varios cortes en los brazos. 
 
 A medida que se acerca, un verdoso pastizal comienza a iluminarse bajo sus pies, y aquel punto de luz se transforma en el interior de una granja.   
@@ -394,7 +394,7 @@ Con la percepción debilitada por el malestar, Pablo no se percata de una cerca 
 [[Incorporarse entre la hierba->Peligro Inminente]]
 
 
-:: La Ilusion Eterna {"position":"2350,1900","size":"100,100"}
+:: La Ilusion Eterna [pablo fondo-bosque] {"position":"2350,1900","size":"100,100"}
 Aterrorizado por el dolor físico y emocional que le espera al despertar, Pablo cede en el último segundo y bebe la sustancia. 
 
 Al instante, el derrumbe del bosque se detiene y los árboles oscuros se transforman en un jardín silencioso y artificialmente cálido.   
@@ -404,7 +404,7 @@ Su cuerpo deja de doler, pero la salida hacia el mundo real se sella frente a su
 [[Tenderse sobre la hierba ilusoria->Final: El Sueño Dorado]]
 
 
-:: La Voz Guia {"position":"1750,650","size":"100,100"}
+:: La Voz Guia [pablo fondo-bosque] {"position":"1750,650","size":"100,100"}
 Gracias a la calma que le transmite aquella voz, Pablo siente su mente más despejada y empieza a observar con detenimiento su alrededor. 
 
 El horizonte neblinoso y la silueta de los árboles oscuros que se alzan frente a él le despiertan una extraña sensación de familiaridad.  
@@ -412,7 +412,7 @@ El horizonte neblinoso y la silueta de los árboles oscuros que se alzan frente 
 [[Escuchar lo que la voz tiene que decir->Continuacion]]
 
 
-:: La prueba suprema {"position":"2550,1450","size":"100,100"}
+:: La prueba suprema [pablo camarada fondo-cueva] {"position":"2550,1450","size":"100,100"}
 En el centro de la cueva, Pablo encuentra el epicentro de sus recuerdos: el suelo cubierto de barro y casquillos, y a su camarada tendido a unos pasos. Pablo mira la sangre en sus manos y siente que aquel instante vuelve a repetirse.  
 
 —Me dejaste aquí —dice la voz de su compañero.
@@ -426,7 +426,7 @@ La figura en el suelo se levanta y se transforma en una criatura colosal, formad
 [[Intentar justificarse gritándole a la criatura->Confrontación de la Culpa]]
 
 
-:: La recompensa {"position":"2450,1600","size":"100,100"}
+:: La recompensa [pablo espantapajaros fondo-cueva] {"position":"2450,1600","size":"100,100"}
 Pablo suelta la medicina y sostiene con firmeza el relicario. En lugar de atacar a la criatura o retroceder, baja la guardia y la mira de frente. 
 
 —No puedo cambiar lo que pasó —dice con la voz temblorosa—pero no quiero seguir huyendo de ti.
@@ -442,7 +442,7 @@ A la entrada de la cueva, el espantapájaros asiente en silencio:
 [[Tomar el camino de regreso->El Camino de Regreso]]
 
 
-:: Las Siluetas {"position":"2200,650","size":"100,100"}
+:: Las Siluetas [pablo fondo-bosque] {"position":"2200,650","size":"100,100"}
 Pablo avanza por el bosque mientras el camino parece reptar bajo sus botas como una serpiente, aferrándose a la promesa de que solo caminando hacia adelante podrá encontrar la salida.   
 
 Al girar la cabeza hacia la espesura, le parece distinguir varias siluetas inmóviles que tienen forma humana entre la niebla.
@@ -456,14 +456,14 @@ Al girar la cabeza hacia la espesura, le parece distinguir varias siluetas inmó
 [[Hacer caso a la voz y no apartar la vista del sendero->Paso de las Sombras]]
 
 
-:: Locura {"position":"1450,950","size":"100,100"}
+:: Locura [pablo fondo-vacio-blanco] {"position":"1450,950","size":"100,100"}
 Pablo empieza a correr por puro instinto, sin dirección alguna. Las voces se hacen cada vez más intensas, y aquella voz familiar insiste una y otra vez en que la escuche, hasta el punto de gritarle con desesperación. Pero Pablo se repite que nada de eso puede ser real.   
 Cuando finalmente se detiene sin aliento, ya no escucha nada. Ni las voces, ni el viento, ni siquiera sus propios pensamientos. Y cuando alza la cabeza, tampoco puede ver nada.
 
 [[Avanzar en la nada->El Vacío Blanco]]
 
 
-:: Pacto de Olvido {"position":"1000,1700","size":"100,100"}
+:: Pacto de Olvido [pablo azrael fondo-vacio-blanco] {"position":"1000,1700","size":"100,100"}
 Pablo acepta el trato con tal de escapar del vacío. Azrael chasquea los dedos y extrae una tenue chispa de luz del pecho de Pablo. 
 
 De inmediato, el rostro y la voz de su antiguo compañero de armas se borran por completo de su mente.
@@ -473,7 +473,7 @@ De inmediato, el rostro y la voz de su antiguo compañero de armas se borran por
 [[Despertar sin recuerdos->Final: Sombra sin Pasado]]
 
 
-:: Pantano del Olvido {"position":"2650,900","size":"100,100"}
+:: Pantano del Olvido [pablo espantapajaros fondo-pantano] {"position":"2650,900","size":"100,100"}
 Pablo cae sobre una ciénaga espesa que huele a pólvora y medicina rancia. Cuanto más patalea por salir de forma impulsiva, más rápido se hunde el lodo hasta cubrirle la cintura. Arriba, las siluetas monstruosas se asoman al borde del barranco, observándolo en silencio.
 
 A lo lejos, entre los juncos del pantano, divisa a una figura con sombrero de paja y una guadaña al hombro que extiende el mango de madera hacia él.
@@ -483,7 +483,7 @@ A lo lejos, entre los juncos del pantano, divisa a una figura con sombrero de pa
 [[Rendirse al cansancio y dejar que el lodo lo cubra->Final: Asfixia en la Niebla]]
 
 
-:: Paso de las Sombras {"position":"2350,550","size":"100,100"}
+:: Paso de las Sombras [pablo fondo-bosque] {"position":"2350,550","size":"100,100"}
 Pablo reprime el impulso de acercarse y mantiene el paso firme por el sendero, ignorando los murmullos de las siluetas. 
 
 Sin embargo, al ver que no cae en su trampa, las figuras se deforman en monstruos de sombra y comienzan a acecharlo a través de la maleza, cerrándole el paso más adelante.
@@ -491,7 +491,7 @@ Sin embargo, al ver que no cae en su trampa, las figuras se deforman en monstruo
 [[Acelerar el paso antes de que lo rodeen->Persecucion]]
 
 
-:: Peligro Inminente {"position":"1850,1200","size":"100,100"}
+:: Peligro Inminente [pablo espantapajaros fondo-granja] {"position":"1850,1200","size":"100,100"}
 Pablo recupera el aliento al poco tiempo, pero un grito desgarrador corta la noche:  
 
 —¡MATAR, MATAR, MATAR!
@@ -507,7 +507,7 @@ Entre la neblina del pastizal distingue la silueta de un espantapájaros que arr
 [[Rodear la casa y esconderse en el granero oscuro->El Granero]]
 
 
-:: Persecucion {"position":"2500,650","size":"100,100"}
+:: Persecucion [pablo fondo-bosque] {"position":"2500,650","size":"100,100"}
 Pablo corre lo más rápido que le permiten sus piernas, sintiendo cómo sus pulmones arden con cada bocanada de aire frío mientras los gruñidos de los monstruos se escuchan cada vez más cerca. 
 
 En medio de la carrera, la voz de su camarada resuena con fuerza: 
@@ -523,7 +523,7 @@ En medio de la carrera, la voz de su camarada resuena con fuerza:
 [[Enfrentar]]
 
 
-:: Rechazar Apuesta {"position":"1150,1550","size":"100,100"}
+:: Rechazar Apuesta [pablo azrael fondo-vacio-blanco] {"position":"1150,1550","size":"100,100"}
 Pablo no cree que aquel sujeto hable en serio. Su propuesta le resulta incluso más ridícula que el bosque o las voces, y decide no perder más tiempo con él.  
 
 —De acuerdo —responde Azrael encogiéndose de hombros—. Entonces me despido. 
@@ -537,7 +537,7 @@ Poco a poco, Pablo se siente cada vez más ligero, como si su propio cuerpo empe
 [[Arrepentirse y gritarle a Azrael que regrese->Trato Desesperado]]
 
 
-:: Recuerdo Vago {"position":"1450,650","size":"100,100"}
+:: Recuerdo Vago [pablo camarada fondo-bosque] {"position":"1450,650","size":"100,100"}
 Pablo logra reconocer la voz de un viejo camarada del frente, aunque no consigue recordar su rostro con claridad. 
 
 Al forzar sus pensamientos, un flashback violento le devuelve la imagen de su amigo ya muerto bajo sus pies y sus propias manos ensangrentadas. 
@@ -549,7 +549,7 @@ El impacto del recuerdo le hace perder la compostura.
 [[Intentar calmarse y escuchar a la voz->Escucharla]]
 
 
-:: Refugio de la Bruja {"position":"1850,1350","size":"100,100"}
+:: Refugio de la Bruja [pablo bruja fondo-cabana] {"position":"1850,1350","size":"100,100"}
 Pablo entra por la puerta de la casa y pasa el cerrojo con manos temblorosas. 
 
 A través de la mirilla, logra distinguir la figura del espantapájaros deteniéndose en el patio con la enorme guadaña entre sus manos.   
@@ -565,7 +565,7 @@ El aroma dulzón que emana de una gran olla en el centro de la sala adormece de 
 [[Desconfiar de la anciana y preguntar quién es->Sospecha en la Cocina]]
 
 
-:: Regreso con el Elixir {"position":"2550,2050","size":"100,100"}
+:: Regreso con el Elixir [pablo fondo-cuarto] {"position":"2550,2050","size":"100,100"}
 Al perdonarse a sí mismo y renunciar definitivamente a la evasión, la pesadilla se fragmenta en mil pedazos y la oscuridad se disipa por completo.  
 
 Pablo abre los ojos y despierta tendido en el suelo de su cuarto en el mundo real. La luz de la mañana entra por la ventana; aunque su cuerpo aún resiente el desgaste y la resaca de la sobredosis a la que acaba de sobrevivir, su mente está despejada por primera vez en años.
@@ -575,7 +575,7 @@ Con paso firme, se levanta, recoge las botellas y los fármacos que consumía pa
 (text-style: "fadeinout")[FINAL VERDADERO: REGRESO CON EL ELIXIR— Ahora llevas contigo el verdadero elixir: la sobriedad, la lucidez para enfrentar el dolor y la determinación de reconstruir tu vida sin huir de tus fantasmas.]
 
 
-:: Repetición del Trauma {"position":"2950,550","size":"100,100"}
+:: Repetición del Trauma [pablo camarada fondo-trinchera] {"position":"2950,550","size":"100,100"}
 El instinto de conservación paraliza a Pablo, haciéndolo agacharse tras el muro tal como hizo aquel día. 
 
 Desde su escondite, escucha el grito de su amigo apagarse tras una explosión cercana. El suelo bajo sus pies empieza a agrietarse, amenazando con encerrarlo en ese mismo segundo para siempre.
@@ -587,7 +587,7 @@ Desde su escondite, escucha el grito de su amigo apagarse tras una explosión ce
 [[Quedarse acorralado tapándose la cabeza->Final: Deserción Eterna]]
 
 
-:: Rescate del Espantapájaros {"position":"2550,1100","size":"100,100"}
+:: Rescate del Espantapájaros [pablo espantapajaros fondo-pantano] {"position":"2550,1100","size":"100,100"}
 Pablo aferra la madera con ambas manos y la figura tira de él con una fuerza sorprendente hasta sacarlo a tierra firme. 
 
 Al limpiarse el lodo de los ojos, descubre que su salvador es un espantapájaros viviente cuya voz le resulta idéntica a la que lo guiaba en el bosque.
@@ -599,7 +599,7 @@ Al limpiarse el lodo de los ojos, descubre que su salvador es un espantapájaros
 [[Acompañar al espantapájaros->Acercamiento a la cueva más profunda]]
 
 
-:: Resurreccion {"position":"2550,1900","size":"100,100"}
+:: Resurreccion [pablo fondo-cuarto] {"position":"2550,1900","size":"100,100"}
 Al rechazar la sustancia y cruzar el umbral, Pablo siente el impacto brutal de regresar a su cuerpo físico, que se debate entre el coma y la vida en el suelo de su habitación. 
 
 En ese instante de agonía clínica, se alza ante él su última barrera: el reflejo distorsionado de sí mismo, demacrado y vencido, invitándolo a dejar de respirar para descansar en paz.   
@@ -609,13 +609,13 @@ En ese instante de agonía clínica, se alza ante él su última barrera: el ref
 [[Perdonarse a sí mismo y abrir los ojos a la vida->Regreso con el Elixir]]
 
 
-:: Secuelas {"position":"1300,500","size":"100,100"}
+:: Secuelas [pablo fondo-claro] {"position":"1300,500","size":"100,100"}
 Pablo encuentra y consume plantas medicinales que alivian su malestar, pero ocasiona que las voces distorsionadas se conviertan en gritos y llantos. Empeorando su mareo.
 
 [[Alejarse de las voces ->Una voz familiar]]
 
 
-:: Seguir Corriendo {"position":"2650,750","size":"100,100"}
+:: Seguir Corriendo [pablo fondo-bosque] {"position":"2650,750","size":"100,100"}
 Pablo ignora la advertencia; no piensa quedarse a comprobar qué son esas criaturas. 
 
 Sigue corriendo a ciegas entre las ramas secas, pero el dolor en su pecho se vuelve insoportable y la maleza se cierra bajo sus pies hasta que su cuerpo colapsa al borde de un barranco fangoso.   
@@ -623,7 +623,7 @@ Sigue corriendo a ciegas entre las ramas secas, pero el dolor en su pecho se vue
 [[Deslizarse por la pendiente de barro->Pantano del Olvido]]
 
 
-:: Sospecha en la Cocina {"position":"2050,1350","size":"100,100"}
+:: Sospecha en la Cocina [pablo bruja fondo-cabana] {"position":"2050,1350","size":"100,100"}
 —¿Quién es usted? ¿Qué es esa cosa de afuera? —pregunta Pablo manteniendo la distancia.
 
 La bruja remueve el caldero con una sonrisa maternal que no llega a sus ojos.
@@ -637,13 +637,13 @@ La migraña de Pablo arrecia como un martillo en sus sienes, empujándolo hacia 
 [[Volcar la olla para romper el hechizo->Verdad a Medias]]
 
 
-:: Start {"position":"850,500","size":"100,100"}
+:: Start [pablo fondo-claro] {"position":"850,500","size":"100,100"}
 Pablo se despierta adormecido, perdido y tendido en medio de la clara de un bosque oscuro y murmurante.
 
 [[Intentar levantarse ->Intoxicación]]
 
 
-:: Trato Desesperado {"position":"1150,1700","size":"100,100"}
+:: Trato Desesperado [pablo azrael fondo-vacio-blanco] {"position":"1150,1700","size":"100,100"}
 —¡Espera! —grita Pablo antes de que la silueta roja desaparezca—. ¡Está bien, acepto jugar!
 
 Azrael se detiene y voltea el rostro con una sonrisa triunfal.
@@ -657,7 +657,7 @@ Si quieres salir ahora, no jugaremos con una moneda: tendrás que entregarme el 
 [[Negarse y exigir el juego de la moneda->Aceptar Apuesta]]
 
 
-:: Trinchera de Ceniza {"position":"2800,550","size":"100,100"}
+:: Trinchera de Ceniza [pablo camarada fondo-trinchera] {"position":"2800,550","size":"100,100"}
 Las siluetas monstruosas han desaparecido; en su lugar, Pablo ve las sombras congeladas de su antiguo pelotón corriendo entre las trincheras.
 
 A pocos metros de distancia, medio sepultado junto a un muro derruido, divisa a su camarada herido haciéndole señas mientras el fuego cruzado arrecia. 
@@ -669,7 +669,7 @@ Es exactamente el día en que todo se rompió.
 [[Refugiarse tras el muro para cubrirse de los disparos->Repetición del Trauma]]
 
 
-:: Ultima Moneda {"position":"1300,1850","size":"100,100"}
+:: Ultima Moneda [pablo azrael fondo-vacio-blanco] {"position":"1300,1850","size":"100,100"}
 —¡Un tiro más! —suplica Pablo con la respiración agitada—. Si pierdo, no pondré resistencia, pero dame una oportunidad real.
 
 Azrael ladea la cabeza, divertido por la desesperación de su oponente.
@@ -682,7 +682,7 @@ Azrael vuelve a lanzar la moneda al aire. Mientras gira, Pablo ve reflejado en e
 [[Reconocer el rostro en la moneda y aceptar la caída->Cara]]
 
 
-:: Una voz familiar {"position":"1450,500","size":"100,100"}
+:: Una voz familiar [pablo fondo-bosque] {"position":"1450,500","size":"100,100"}
 De pronto, una voz distante trata de calmar a Pablo en medio de la penumbra para poder guiarlo. Aquel timbre le suena bastante familiar, como el eco de alguien que alguna vez conoció bien.
 
 El murmullo intenta abrirse paso entre el zumbido constante que aturde su mente, pronunciando su nombre con urgencia.
@@ -690,7 +690,7 @@ El murmullo intenta abrirse paso entre el zumbido constante que aturde su mente,
 [[Forzar la memoria->Recuerdo Vago]]
 
 
-:: Verdad a Medias {"position":"2350,1300","size":"100,100"}
+:: Verdad a Medias [pablo espantapajaros fondo-cabana] {"position":"2350,1300","size":"100,100"}
 El espantapájaros levanta la guadaña, pero en lugar de atacar a Pablo, descarga el filo contra la olla y la bruja. 
 
 Un grito agudo sacude la cabaña mientras las hierbas se marchitan y la anciana se disipa como humo negro.  
@@ -706,7 +706,7 @@ Por un instante, Pablo ve detrás de las tablas rotas de la cabaña el mismo cam
 [[Seguir al espantapájaros fuera de la granja->Acercamiento a la cueva más profunda]]
 
 
-:: Victoria {"position":"1650,1850","size":"100,100"}
+:: Victoria [pablo fondo-vacio-negro] {"position":"1650,1850","size":"100,100"}
 Pablo despierta en medio de la oscuridad. 
 
 No recuerda su charla con el demonio y se siente casi como de costumbre: terriblemente mal, con una migraña punzante y un síndrome de abstinencia imposible de describir. 
