@@ -4,17 +4,13 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-/// <summary>
-/// Pantalla que aparece con un fundido al llegar a un final:
-/// "FINAL 5" / nombre / descripción / "Nuevo final desbloqueado" / botones.
-/// </summary>
 public class PantallaFinal : MonoBehaviour
 {
     public CanvasGroup grupo;
     public TextMeshProUGUI etiqueta;
     public TextMeshProUGUI nombre;
     public TextMeshProUGUI descripcion;
-    public TextMeshProUGUI aviso;          // "Nuevo final desbloqueado"
+    public TextMeshProUGUI aviso;
     public Button botonReiniciar;
     public Button botonMenu;
     public string escenaMenu = "MainMenu";
@@ -40,6 +36,7 @@ public class PantallaFinal : MonoBehaviour
             aviso.text = esNuevo
                 ? "Nuevo final desbloqueado  ·  " + FinalesData.CantidadDesbloqueados() + " / " + FinalesData.Todos.Length
                 : FinalesData.CantidadDesbloqueados() + " / " + FinalesData.Todos.Length + " finales";
+        if (MusicaManager.Instancia != null) MusicaManager.Instancia.TocarMenu();
         gameObject.SetActive(true);
         transform.SetAsLastSibling();
         StopAllCoroutines();
@@ -70,6 +67,7 @@ public class PantallaFinal : MonoBehaviour
     {
         Ocultar();
         alReiniciar?.Invoke();
+        if (MusicaManager.Instancia != null) MusicaManager.Instancia.VolverAlFondo();
     }
 
     void IrAlMenu()

@@ -4,10 +4,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
-/// Pantalla de "Finales" del menú: una tarjeta por final.
-/// Bloqueado: candado y "???". Desbloqueado: nombre y descripción.
-/// </summary>
 public class GaleriaFinales : MonoBehaviour
 {
     [Tooltip("Tarjeta modelo (desactivada). Se copia una por cada final")]
@@ -56,19 +52,34 @@ public class GaleriaFinales : MonoBehaviour
             go.SetActive(true);
             bool abierto = FinalesData.EstaDesbloqueado(f);
 
-            Texto(go, "Etiqueta").text = f.etiqueta;
-            Texto(go, "Nombre").text = abierto ? f.nombre : "???";
-            Texto(go, "Descripcion").text = abierto ? f.descripcion : "Sigue jugando para descubrir este final.";
-            var candado = go.transform.Find("Candado");
-            if (candado != null) candado.gameObject.SetActive(!abierto);
+            Poner(go, "Etiqueta", abierto, f.etiqueta);
+            Poner(go, "Nombre", abierto, f.nombre);
+            Poner(go, "Descripcion", abierto, f.descripcion);
+            Poner(go, "Signos", !abierto, "???");
+            Mostrar(go, "Candado", !abierto);
+            Mostrar(go, "CandadoAbierto", abierto);
 
             var cg = go.GetComponent<CanvasGroup>();
-            if (cg != null) cg.alpha = abierto ? 1f : 0.55f;
+            if (cg != null) cg.alpha = abierto ? 1f : 0.7f;
             tarjetas.Add(go);
         }
 
         if (contador != null)
             contador.text = FinalesData.CantidadDesbloqueados() + " / " + FinalesData.Todos.Length + " desbloqueados";
+    }
+
+    static void Poner(GameObject tarjeta, string nombre, bool visible, string texto)
+    {
+        var t = Texto(tarjeta, nombre);
+        if (t == null) return;
+        t.gameObject.SetActive(visible);
+        t.text = texto;
+    }
+
+    static void Mostrar(GameObject tarjeta, string nombre, bool visible)
+    {
+        var t = tarjeta.transform.Find(nombre);
+        if (t != null) t.gameObject.SetActive(visible);
     }
 
     static TextMeshProUGUI Texto(GameObject tarjeta, string nombre)

@@ -5,15 +5,6 @@ using UnityEngine.UI;
 
 namespace SimpleTwineDialogue
 {
-    /// <summary>
-    /// Cambia el fondo según la etiqueta "fondo-xxx" del passage, con un fundido cruzado.
-    ///
-    ///   :: Charla [pablo azrael fondo-vacio-blanco] {...}
-    ///
-    /// Si un passage no tiene etiqueta de fondo, se queda el fondo anterior.
-    /// Para cambiar un fondo provisional: reemplaza el PNG en Assets/Sprites/Fondos
-    /// por el tuyo, con el mismo nombre de archivo.
-    /// </summary>
     public class FondosManager : MonoBehaviour
     {
         [System.Serializable]
@@ -43,7 +34,6 @@ namespace SimpleTwineDialogue
             visible = fondoA;
             oculta = fondoB;
 
-            // Avisos para encontrar problemas rápido
             if (fondoA == null || fondoB == null)
                 Debug.LogError("FondosManager: faltan las imágenes FondoA/FondoB. Usa el menú Novela Visual > Aplicar estilo.");
             int vacios = 0;
@@ -103,9 +93,9 @@ namespace SimpleTwineDialogue
             }
 
             actual = etiqueta;
+            if (MusicaManager.Instancia != null) MusicaManager.Instancia.TocarFondo(etiqueta);
             if (rutina != null)
             {
-                // si estaba en medio de un fundido, lo terminamos de golpe
                 StopCoroutine(rutina);
                 Grupo(oculta).alpha = 0f;
             }

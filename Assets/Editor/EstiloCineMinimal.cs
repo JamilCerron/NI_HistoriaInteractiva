@@ -7,27 +7,25 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
-/// Menú: Novela Visual > Aplicar estilo Cine Minimal a esta escena
-///
-/// Acomoda la escena abierta para celular en HORIZONTAL (1920x1080):
-/// - Escena del juego (la que tiene TextAdventure): fondo, personajes, franja de diálogo,
-///   opciones, botón y menú de pausa.
-/// - Menú principal / Créditos: título arriba y botones en una franja abajo.
-///
-/// Si no te gusta el resultado, cierra la escena SIN guardar y vuelve a abrirla.
-/// </summary>
 public static class EstiloCineMinimal
 {
     const string CarpetaFondos = "Assets/Sprites/Fondos";
     const string PrefabBoton = "Assets/Prefabs/Button.prefab";
     const string SpriteCandado = "Assets/Sprites/UI/candado.png";
+    const string SpriteCandadoAbierto = "Assets/Sprites/UI/candado_abierto.png";
+    const string SpriteDegradadoV = "Assets/Sprites/UI/degradado_vertical.png";
+    const string SpriteDegradadoH = "Assets/Sprites/UI/degradado_horizontal.png";
+    const string SpriteDegradadoCentro = "Assets/Sprites/UI/degradado_centro.png";
+    const string SpriteDegradadoFinales = "Assets/Sprites/UI/degradado_finales.png";
+    const string SpriteVineta = "Assets/Sprites/UI/vineta.png";
+    const string SpriteBosqueDesenfocado = "Assets/Sprites/UI/menu_desenfocado.png";
     const string SpriteTarjeta = "Assets/Sprites/UI/boton_decision.png";
     const float AltoFranja = 440f;
     const float MargenSuperior = 36f;
-    const float MargenLateral = 130f; // en horizontal el notch queda a los costados
+    const float MargenLateral = 130f;
 
     static readonly Color ColorFranja = new Color(0f, 0f, 0f, 0.78f);
+    static readonly Color ColorCaja = new Color(0f, 0f, 0f, 0.86f);
     static readonly Color ColorTexto = new Color(0.95f, 0.95f, 0.95f, 1f);
     static readonly Color ColorTextoSecundario = new Color(0.72f, 0.72f, 0.72f, 1f);
     static readonly Color ColorLinea = new Color(1f, 1f, 1f, 0.28f);
@@ -42,7 +40,6 @@ public static class EstiloCineMinimal
             return;
         }
 
-        // Solo horizontal, y gira solo entre las dos posiciones horizontales
         PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation;
         PlayerSettings.allowedAutorotateToPortrait = false;
         PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
@@ -59,6 +56,7 @@ public static class EstiloCineMinimal
 
         var textAdventure = Object.FindFirstObjectByType<TextAdventure>(FindObjectsInactive.Include);
         if (textAdventure != null) EstilizarJuego(canvas, textAdventure);
+        else if (canvas.gameObject.scene.name.Contains("Credito")) EstilizarCreditos(canvas);
         else EstilizarMenu(canvas);
 
         EstilizarPrefabBoton();
@@ -79,7 +77,7 @@ public static class EstiloCineMinimal
             EditorUtility.DisplayDialog("Novela Visual", "No encontré " + CarpetaFuentes + "/IMFellEnglish-Regular.ttf", "Ok");
             return;
         }
-        // la cursiva de verdad (en vez de inclinar la normal) para los textos en itálica
+
         if (italica != null && regular.fontWeightTable != null && regular.fontWeightTable.Length > 4)
         {
             regular.fontWeightTable[4].italicTypeface = italica;
@@ -88,7 +86,6 @@ public static class EstiloCineMinimal
         AplicarFuente(regular);
     }
 
-    // Crea (una sola vez) el Font Asset dinámico de TextMeshPro a partir de un .ttf
     static TMP_FontAsset CrearFontAsset(string rutaTtf, string rutaAsset)
     {
         var existente = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(rutaAsset);
@@ -131,7 +128,7 @@ public static class EstiloCineMinimal
             EditorUtility.SetDirty(t);
             n++;
         }
-        // también el botón de las decisiones (prefab)
+
         if (AssetDatabase.LoadAssetAtPath<GameObject>(PrefabBoton) != null)
         {
             var raiz = PrefabUtility.LoadPrefabContents(PrefabBoton);
@@ -150,8 +147,6 @@ public static class EstiloCineMinimal
         EditorUtility.DisplayDialog("Novela Visual", "Listo: todos los finales vuelven a tener candado.", "Ok");
     }
 
-    // ---------------------------------------------------------------- Canvas
-
     static void ConfigurarCanvas(Canvas canvas)
     {
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
@@ -160,17 +155,14 @@ public static class EstiloCineMinimal
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920, 1080);
         scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-        scaler.matchWidthOrHeight = 1f; // la altura manda; en celulares más anchos sobra a los lados
+        scaler.matchWidthOrHeight = 1f;
     }
-
-    // ---------------------------------------------------------------- Escena del juego
 
     static void EstilizarJuego(Canvas canvas, TextAdventure ta)
     {
         var raiz = canvas.transform;
         var gm = ta.gameObject;
 
-        // 1) Fondos (detrás de todo)
         var fondos = Hijo(raiz, "Fondos");
         Estirar(fondos);
         fondos.SetSiblingIndex(0);
@@ -185,7 +177,6 @@ public static class EstiloCineMinimal
         fm.fondos = CargarFondos();
         EditorUtility.SetDirty(fm);
 
-        // 2) Personajes (encima del fondo, detrás de la franja)
         var personajes = Hijo(raiz, "Personajes");
         Estirar(personajes);
         personajes.SetSiblingIndex(1);
@@ -197,7 +188,7 @@ public static class EstiloCineMinimal
         {
             pm.slotIzquierda = slotIzq;
             pm.slotDerecha = slotDer;
-            // Tamaño y dirección de cada personaje (todos los de la derecha miran hacia Pablo)
+
             foreach (var p in pm.personajes)
             {
                 switch (p.etiqueta)
@@ -215,7 +206,6 @@ public static class EstiloCineMinimal
             EditorUtility.SetDirty(pm);
         }
 
-        // 3) Franja de diálogo abajo
         var franja = Hijo(raiz, "CajaDialogo");
         franja.anchorMin = new Vector2(0, 0);
         franja.anchorMax = new Vector2(1, 0);
@@ -225,9 +215,16 @@ public static class EstiloCineMinimal
         franja.SetSiblingIndex(2);
         var imgFranja = Comp<Image>(franja.gameObject);
         imgFranja.sprite = null;
-        imgFranja.color = ColorFranja;
+        imgFranja.color = ColorCaja;
 
-        // Mover el Scroll View dentro de la franja
+        var bordeCaja = ImagenDegradado(franja, "BordeSuave", SpriteDegradadoV, ColorCaja);
+        bordeCaja.anchorMin = new Vector2(0, 1);
+        bordeCaja.anchorMax = new Vector2(1, 1);
+        bordeCaja.pivot = new Vector2(0.5f, 0);
+        bordeCaja.anchoredPosition = Vector2.zero;
+        bordeCaja.sizeDelta = new Vector2(0, 200);
+        bordeCaja.SetSiblingIndex(0);
+
         var scroll = ta.passageText.GetComponentInParent<ScrollRect>(true);
         if (scroll != null)
         {
@@ -283,7 +280,6 @@ public static class EstiloCineMinimal
             }
         }
 
-        // Texto del passage
         var txt = ta.passageText;
         txt.fontSize = 34;
         txt.enableAutoSizing = false;
@@ -293,12 +289,11 @@ public static class EstiloCineMinimal
         txt.textWrappingMode = TextWrappingModes.Normal;
         txt.margin = Vector4.zero;
 
-        // Contenedor de opciones
         if (ta.choiceButtonContainer != null)
         {
             var vlg = Comp<VerticalLayoutGroup>(ta.choiceButtonContainer.gameObject);
             vlg.spacing = 14;
-            vlg.padding = new RectOffset(180, 180, 8, 8); // botones un poco más angostos que el texto
+            vlg.padding = new RectOffset(180, 180, 8, 8);
             vlg.childAlignment = TextAnchor.UpperCenter;
             vlg.childControlWidth = true;
             vlg.childControlHeight = true;
@@ -306,7 +301,6 @@ public static class EstiloCineMinimal
             vlg.childForceExpandHeight = false;
         }
 
-        // 4) Contador de decisiones: pequeño, arriba a la izquierda
         if (ta.myChoiceCounterUI != null)
         {
             var c = ta.myChoiceCounterUI;
@@ -325,13 +319,11 @@ public static class EstiloCineMinimal
             crt.SetSiblingIndex(3);
         }
 
-        // 5) Botón de pausa arriba a la derecha + menú de pausa
         var panel = Buscar(raiz, "PausaPanel");
         foreach (var boton in raiz.GetComponentsInChildren<Button>(true))
         {
             if (Llama(boton, "Resume") && panel != null && boton.transform.parent != panel)
             {
-                // "Continuar" pertenece al panel de pausa (se había salido en la versión anterior)
                 boton.transform.SetParent(panel, false);
                 var tc = boton.GetComponentsInChildren<TextMeshProUGUI>(true).FirstOrDefault(t => t.name != "Flecha");
                 if (tc != null && tc.text == "II") tc.text = "Continuar";
@@ -387,9 +379,8 @@ public static class EstiloCineMinimal
             var img = Comp<Image>(panel.gameObject);
             img.sprite = null;
             img.color = new Color(0, 0, 0, 0.8f);
-            img.raycastTarget = true; // bloquea clics al juego mientras está en pausa
+            img.raycastTarget = true;
 
-            // Título y botones del panel en columna centrada
             var botones = panel.GetComponentsInChildren<Button>(true)
                 .Where(b => b.transform.parent == panel)
                 .OrderByDescending(b => ((RectTransform)b.transform).anchoredPosition.y).ToList();
@@ -427,7 +418,6 @@ public static class EstiloCineMinimal
             panel.SetAsLastSibling();
         }
 
-        // 6) Pantalla de final (aparece con fundido al llegar a un final)
         CrearPantallaFinal((RectTransform)raiz);
 
         EditorUtility.SetDirty(canvas);
@@ -445,14 +435,13 @@ public static class EstiloCineMinimal
         img.color = Color.white;
         img.preserveAspect = false;
         var fit = Comp<AspectRatioFitter>(rt.gameObject);
-        fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; // cubre toda la pantalla
+        fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
         fit.aspectRatio = 1920f / 1080f;
         var cg = Comp<CanvasGroup>(rt.gameObject);
         cg.alpha = nombre == "FondoA" ? 1f : 0f;
         cg.blocksRaycasts = false;
         cg.interactable = false;
 
-        // Para ver algo en el editor, el primer fondo muestra "claro"
         if (nombre == "FondoA")
             img.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(CarpetaFondos + "/claro.png");
         return img;
@@ -463,8 +452,8 @@ public static class EstiloCineMinimal
         var rt = Hijo(padre, nombre);
         rt.anchorMin = rt.anchorMax = new Vector2(anclaX, 0);
         rt.pivot = new Vector2(0.5f, 0);
-        // los pies quedan detrás de la franja, como en una novela visual
-        rt.anchoredPosition = new Vector2(x, 40f); // los pies quedan detrás de la franja
+
+        rt.anchoredPosition = new Vector2(x, 40f);
         rt.sizeDelta = new Vector2(950, 1030);
         rt.localScale = Vector3.one;
         var img = Comp<Image>(rt.gameObject);
@@ -513,32 +502,8 @@ public static class EstiloCineMinimal
         return lista;
     }
 
-    // ---------------------------------------------------------------- Menú principal / Créditos
-
-    static void EstilizarMenu(Canvas canvas)
+    static void FondoNieblaYVineta(RectTransform raiz)
     {
-        var raiz = (RectTransform)canvas.transform;
-
-        // Guardar el orden visual original (de arriba a abajo) antes de mover nada
-        var elementos = new List<RectTransform>();
-        var franjaVieja = raiz.Find("Franja");
-        if (franjaVieja != null)
-        {
-            // Ya se aplicó antes: tomar los botones en el orden en que están
-            foreach (Transform h in franjaVieja)
-                if (h.name != "Titulo" && (h.GetComponent<Button>() != null || h.GetComponent<TextMeshProUGUI>() != null))
-                    elementos.Add((RectTransform)h);
-        }
-        foreach (Transform h in raiz)
-        {
-            if (h.name == "Fondo" || h.name == "Titulo" || h.name == "Franja" || h.name.StartsWith("Niebla")) continue;
-            if (h.GetComponent<Button>() != null || h.GetComponent<TextMeshProUGUI>() != null)
-                elementos.Add((RectTransform)h);
-        }
-        if (franjaVieja == null)
-            elementos = elementos.OrderByDescending(e => e.anchoredPosition.y).ToList();
-
-        // Fondo
         var fondo = Hijo(raiz, "Fondo");
         fondo.anchorMin = fondo.anchorMax = new Vector2(0.5f, 0.5f);
         fondo.pivot = new Vector2(0.5f, 0.5f);
@@ -553,15 +518,41 @@ public static class EstiloCineMinimal
         fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
         fit.aspectRatio = 1920f / 1080f;
 
-        // Niebla que se mueve (dos capas a distinta velocidad)
         var texNiebla = AssetDatabase.LoadAssetAtPath<Texture2D>(CarpetaFondos + "/niebla.png");
         if (texNiebla != null)
         {
-            Niebla(raiz, "NieblaLejos", texNiebla, 1, 0.006f, 1.6f, new Color(1, 1, 1, 0.35f), 20);
-            Niebla(raiz, "NieblaCerca", texNiebla, 2, -0.012f, 1.1f, new Color(1, 1, 1, 0.45f), -200);
+            Niebla(raiz, "NieblaLejos", texNiebla, 1, 0.006f, 1.6f, new Color(1, 1, 1, 0.22f), 20);
+            Niebla(raiz, "NieblaCerca", texNiebla, 2, -0.012f, 1.1f, new Color(1, 1, 1, 0.3f), -200);
         }
 
-        // Panel oscuro a la izquierda, de arriba a abajo, con el título y los botones
+        var vineta = ImagenDegradado(raiz, "Vineta", SpriteVineta, Color.black);
+        Estirar(vineta);
+        vineta.SetSiblingIndex(3);
+    }
+
+    static void EstilizarMenu(Canvas canvas)
+    {
+        var raiz = (RectTransform)canvas.transform;
+
+        var elementos = new List<RectTransform>();
+        var franjaVieja = raiz.Find("Franja");
+        if (franjaVieja != null)
+        {
+            foreach (Transform h in franjaVieja)
+                if (h.name != "Titulo" && (h.GetComponent<Button>() != null || h.GetComponent<TextMeshProUGUI>() != null))
+                    elementos.Add((RectTransform)h);
+        }
+        foreach (Transform h in raiz)
+        {
+            if (h.name == "Fondo" || h.name == "Titulo" || h.name == "Franja" || h.name.StartsWith("Niebla") || h.name == "Vineta" || h.name == "Version") continue;
+            if (h.GetComponent<Button>() != null || h.GetComponent<TextMeshProUGUI>() != null)
+                elementos.Add((RectTransform)h);
+        }
+        if (franjaVieja == null)
+            elementos = elementos.OrderByDescending(e => e.anchoredPosition.y).ToList();
+
+        FondoNieblaYVineta(raiz);
+
         var franja = Hijo(raiz, "Franja");
         franja.anchorMin = new Vector2(0, 0);
         franja.anchorMax = new Vector2(0, 1);
@@ -584,6 +575,14 @@ public static class EstiloCineMinimal
         if (csfVieja != null) Object.DestroyImmediate(csfVieja);
         franja.SetAsLastSibling();
 
+        var bordeFranja = ImagenDegradado(franja, "BordeSuave", SpriteDegradadoH, ColorFranja);
+        bordeFranja.anchorMin = new Vector2(1, 0);
+        bordeFranja.anchorMax = new Vector2(1, 1);
+        bordeFranja.pivot = new Vector2(0, 0.5f);
+        bordeFranja.anchoredPosition = Vector2.zero;
+        bordeFranja.sizeDelta = new Vector2(320, 0);
+        IgnorarLayout(bordeFranja);
+
         var titulo = Buscar(raiz, "Titulo");
         if (titulo != null)
         {
@@ -604,7 +603,9 @@ public static class EstiloCineMinimal
             var leT = Comp<LayoutElement>(titulo.gameObject);
             leT.minHeight = 200;
             leT.preferredHeight = 240;
+            AparecerLento(titulo.gameObject);
         }
+        LineaBajoTitulo(franja, titulo != null ? 1 : 0, 360);
 
         foreach (var e in elementos)
         {
@@ -615,6 +616,8 @@ public static class EstiloCineMinimal
             {
                 EstilizarFila(boton, 36, true, 0.4f, false);
                 boton.GetComponent<LayoutElement>().minHeight = 104;
+                Comp<IndicadorMenu>(boton.gameObject);
+                CorregirTexto(boton.transform, "Creditos", "Créditos");
             }
             else
             {
@@ -628,14 +631,12 @@ public static class EstiloCineMinimal
             }
         }
 
-        // Botón "Finales" y su pantalla (solo en el menú principal)
         if (canvas.gameObject.scene.name.Contains("Menu"))
         {
             var galeria = CrearGaleria(raiz);
             var botonFinales = franja.Find("BotonFinales");
             if (botonFinales == null)
             {
-                // Copiar el estilo de un botón que ya existe y ponerlo después del primero (Jugar)
                 var modelo = franja.GetComponentsInChildren<Button>(true).FirstOrDefault();
                 if (modelo != null)
                 {
@@ -653,24 +654,38 @@ public static class EstiloCineMinimal
                 UnityEditor.Events.UnityEventTools.AddVoidPersistentListener(b.onClick, galeria.Abrir);
                 var t = b.GetComponentInChildren<TextMeshProUGUI>(true);
                 if (t != null) t.text = "Finales";
-                // quitar scripts de escena copiados del botón modelo
+
                 foreach (var mb in b.GetComponents<MonoBehaviour>())
                     if (mb.GetType().Name == "Scene") Object.DestroyImmediate(mb);
                 EstilizarFila(b, 36, true, 0.4f, false);
+                Comp<IndicadorMenu>(b.gameObject);
             }
             galeria.transform.SetAsLastSibling();
         }
 
+        var version = Hijo(raiz, "Version");
+        version.anchorMin = version.anchorMax = new Vector2(1, 0);
+        version.pivot = new Vector2(1, 0);
+        version.anchoredPosition = new Vector2(-MargenLateral + 40, 28);
+        version.sizeDelta = new Vector2(300, 40);
+        version.localScale = Vector3.one;
+        var tv = Comp<TextMeshProUGUI>(version.gameObject);
+        tv.text = "v" + PlayerSettings.bundleVersion;
+        tv.fontSize = 20;
+        tv.color = new Color(1, 1, 1, 0.35f);
+        tv.alignment = TextAlignmentOptions.BottomRight;
+        tv.raycastTarget = false;
+        CopiarFuente(tv, titulo);
+        version.SetSiblingIndex(franja.GetSiblingIndex() + 1);
+
         EditorUtility.SetDirty(canvas);
     }
-
-    // ---------------------------------------------------------------- Finales
 
     static void CrearPantallaFinal(RectTransform raiz)
     {
         var rt = Hijo(raiz, "PantallaFinal");
         Estirar(rt);
-        rt.gameObject.SetActive(true); // PantallaFinal se oculta sola al iniciar
+        rt.gameObject.SetActive(true);
         var img = Comp<Image>(rt.gameObject);
         img.sprite = null;
         img.color = new Color(0, 0, 0, 0.93f);
@@ -694,34 +709,50 @@ public static class EstiloCineMinimal
     {
         var rt = Hijo(raiz, "PanelFinales");
         Estirar(rt);
-        rt.gameObject.SetActive(true); // GaleriaFinales se oculta sola al iniciar
+        rt.gameObject.SetActive(true);
         var img = Comp<Image>(rt.gameObject);
         img.sprite = null;
-        img.color = new Color(0, 0, 0, 0.9f);
+        img.color = new Color(0.02f, 0.02f, 0.02f, 1f);
         img.raycastTarget = true;
         var cg = Comp<CanvasGroup>(rt.gameObject);
         cg.alpha = 1f;
+
+        var bosque = Hijo(rt, "FondoBosque");
+        bosque.anchorMin = bosque.anchorMax = new Vector2(0.5f, 0.5f);
+        bosque.pivot = new Vector2(0.5f, 0.5f);
+        bosque.anchoredPosition = Vector2.zero;
+        bosque.sizeDelta = new Vector2(1920, 1080);
+        bosque.localScale = Vector3.one;
+        var imgBosque = Comp<Image>(bosque.gameObject);
+        imgBosque.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SpriteBosqueDesenfocado);
+        imgBosque.color = new Color(0.8f, 0.8f, 0.8f, 1f);
+        imgBosque.raycastTarget = false;
+        var fitB = Comp<AspectRatioFitter>(bosque.gameObject);
+        fitB.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+        fitB.aspectRatio = 1920f / 1080f;
+        bosque.SetSiblingIndex(0);
+        var degFinales = ImagenDegradado(rt, "Degradado", SpriteDegradadoFinales, Color.black);
+        Estirar(degFinales);
+        degFinales.SetSiblingIndex(1);
 
         var gal = Comp<GaleriaFinales>(rt.gameObject);
         Texto(rt, "TituloFinales", new Vector2(0, 450), new Vector2(1200, 90), 60, ColorTexto, FontStyles.UpperCase, 18);
         gal.contador = Texto(rt, "Contador", new Vector2(0, 375), new Vector2(1200, 50), 26, ColorTextoSecundario, FontStyles.Normal, 2);
         rt.Find("TituloFinales").GetComponent<TextMeshProUGUI>().text = "Finales";
 
-        // Grilla de tarjetas
         var grilla = Hijo(rt, "Grilla");
         grilla.anchorMin = grilla.anchorMax = new Vector2(0.5f, 0.5f);
         grilla.pivot = new Vector2(0.5f, 0.5f);
         grilla.anchoredPosition = new Vector2(0, 10);
         grilla.sizeDelta = new Vector2(1640, 690);
         var gl = Comp<GridLayoutGroup>(grilla.gameObject);
-        gl.cellSize = new Vector2(390, 330);
+        gl.cellSize = new Vector2(330, 330);
         gl.spacing = new Vector2(26, 26);
         gl.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
         gl.constraintCount = 4;
         gl.childAlignment = TextAnchor.MiddleCenter;
         gal.contenedor = grilla;
 
-        // Tarjeta modelo
         var tarjeta = Hijo(grilla, "TarjetaModelo");
         var timg = Comp<Image>(tarjeta.gameObject);
         timg.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SpriteTarjeta);
@@ -729,21 +760,18 @@ public static class EstiloCineMinimal
         timg.color = new Color(1, 1, 1, 0.9f);
         timg.raycastTarget = false;
         Comp<CanvasGroup>(tarjeta.gameObject);
-        var et = Texto(tarjeta, "Etiqueta", Vector2.zero, Vector2.zero, 22, ColorTextoSecundario, FontStyles.UpperCase, 10);
-        Anclar(et.rectTransform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(0, -22), 40);
-        var cand = Hijo(tarjeta, "Candado");
-        cand.anchorMin = cand.anchorMax = new Vector2(0.5f, 0.5f);
-        cand.pivot = new Vector2(0.5f, 0.5f);
-        cand.anchoredPosition = new Vector2(0, 45);
-        cand.sizeDelta = new Vector2(96, 96);
-        var cimg = Comp<Image>(cand.gameObject);
-        cimg.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SpriteCandado);
-        cimg.color = new Color(0.85f, 0.85f, 0.85f, 1f);
-        cimg.raycastTarget = false;
-        var nom = Texto(tarjeta, "Nombre", Vector2.zero, Vector2.zero, 32, ColorTexto, FontStyles.Normal, 1);
-        Anclar(nom.rectTransform, new Vector2(0, 0.5f), new Vector2(1, 0.5f), new Vector2(0, -30), 90);
-        var des = Texto(tarjeta, "Descripcion", Vector2.zero, Vector2.zero, 21, ColorTextoSecundario, FontStyles.Italic, 0);
-        Anclar(des.rectTransform, new Vector2(0, 0), new Vector2(1, 0), new Vector2(0, 22), 100);
+
+        Icono(tarjeta, "Candado", SpriteCandado, new Vector2(0, 30), 170);
+        var sig = Texto(tarjeta, "Signos", new Vector2(0, -105), new Vector2(280, 60), 44, ColorTexto, FontStyles.Normal, 8);
+        sig.text = "???";
+
+        Icono(tarjeta, "CandadoAbierto", SpriteCandadoAbierto, new Vector2(0, 112), 56);
+        var et = Texto(tarjeta, "Etiqueta", new Vector2(0, 62), new Vector2(280, 36), 22, ColorTextoSecundario, FontStyles.UpperCase, 10);
+        et.text = "Final";
+        var nom = Texto(tarjeta, "Nombre", Vector2.zero, Vector2.zero, 30, ColorTexto, FontStyles.Normal, 1);
+        Anclar(nom.rectTransform, new Vector2(0, 0.5f), new Vector2(1, 0.5f), new Vector2(0, -5), 76);
+        var des = Texto(tarjeta, "Descripcion", Vector2.zero, Vector2.zero, 20, ColorTextoSecundario, FontStyles.Italic, 0);
+        Anclar(des.rectTransform, new Vector2(0, 0), new Vector2(1, 0), new Vector2(0, 20), 100);
         tarjeta.gameObject.SetActive(false);
         gal.tarjetaModelo = tarjeta;
 
@@ -752,7 +780,220 @@ public static class EstiloCineMinimal
         return gal;
     }
 
-    // Texto centrado (o con márgenes si se usan anclas estiradas)
+    static void EstilizarCreditos(Canvas canvas)
+    {
+        var raiz = (RectTransform)canvas.transform;
+        FondoNieblaYVineta(raiz);
+
+        var franja = Hijo(raiz, "Franja");
+        var titulo = Buscar(raiz, "Titulo");
+
+        var elementos = new List<RectTransform>();
+        foreach (Transform h in franja)
+            if (EsElemento(h)) elementos.Add((RectTransform)h);
+        var sueltos = new List<RectTransform>();
+        foreach (Transform h in raiz)
+            if (EsElemento(h) && h.name != "Fondo" && h.name != "Franja" && h.name != "Vineta" && !h.name.StartsWith("Niebla"))
+                sueltos.Add((RectTransform)h);
+        elementos.AddRange(sueltos.OrderByDescending(e => e.anchoredPosition.y));
+
+        var contAtras = Hijo(franja, "ContenedorAtras");
+        Button atras = contAtras.GetComponentInChildren<Button>(true);
+        foreach (var e in elementos)
+        {
+            var b = e.GetComponent<Button>();
+            var t = e.GetComponentInChildren<TextMeshProUGUI>(true);
+            if (atras == null && b != null && (e.name == "Atras" || (t != null && (t.text.Trim() == "Atras" || t.text.Trim() == "Atrás")))) atras = b;
+        }
+        if (atras != null) elementos.Remove((RectTransform)atras.transform);
+
+        franja.anchorMin = new Vector2(0.5f, 0);
+        franja.anchorMax = new Vector2(0.5f, 1);
+        franja.pivot = new Vector2(0.5f, 0.5f);
+        franja.anchoredPosition = Vector2.zero;
+        franja.sizeDelta = new Vector2(1400, 0);
+        franja.localScale = Vector3.one;
+        var img = Comp<Image>(franja.gameObject);
+        img.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SpriteDegradadoCentro);
+        img.type = Image.Type.Simple;
+        img.color = new Color(0, 0, 0, 0.88f);
+        img.raycastTarget = false;
+        var vlg = Comp<VerticalLayoutGroup>(franja.gameObject);
+        vlg.padding = new RectOffset(0, 0, 60, 50);
+        vlg.spacing = 4;
+        vlg.childAlignment = TextAnchor.MiddleCenter;
+        vlg.childControlWidth = true;
+        vlg.childControlHeight = true;
+        vlg.childForceExpandWidth = true;
+        vlg.childForceExpandHeight = false;
+        var csfVieja = franja.GetComponent<ContentSizeFitter>();
+        if (csfVieja != null) Object.DestroyImmediate(csfVieja);
+        franja.SetAsLastSibling();
+
+        TextMeshProUGUI tTitulo = null;
+        if (titulo != null)
+        {
+            var trt = (RectTransform)titulo;
+            trt.SetParent(franja, false);
+            trt.SetSiblingIndex(0);
+            trt.localScale = Vector3.one;
+            tTitulo = titulo.GetComponent<TextMeshProUGUI>();
+            if (tTitulo != null)
+            {
+                tTitulo.text = "Créditos";
+                tTitulo.fontSize = 60;
+                tTitulo.enableAutoSizing = false;
+                tTitulo.color = ColorTexto;
+                tTitulo.fontStyle = FontStyles.UpperCase;
+                tTitulo.characterSpacing = 18;
+                tTitulo.alignment = TextAlignmentOptions.Center;
+            }
+            var leT = Comp<LayoutElement>(titulo.gameObject);
+            leT.minHeight = leT.preferredHeight = 100;
+            AparecerLento(titulo.gameObject);
+        }
+        LineaBajoTitulo(franja, titulo != null ? 1 : 0, 240);
+
+        int i = titulo != null ? 2 : 1;
+        foreach (var e in elementos)
+        {
+            e.SetParent(franja, false);
+            e.SetSiblingIndex(i++);
+            e.localScale = Vector3.one;
+            var b = e.GetComponent<Button>();
+            if (b != null)
+            {
+                EstilizarFila(b, 34, true, 0.3f, false);
+                b.GetComponent<LayoutElement>().minHeight = 80;
+            }
+            else
+            {
+                var t = e.GetComponent<TextMeshProUGUI>();
+                t.fontSize = 34;
+                t.enableAutoSizing = false;
+                t.color = ColorTexto;
+                t.fontStyle = FontStyles.UpperCase;
+                t.characterSpacing = 14;
+                t.alignment = TextAlignmentOptions.Center;
+                var le = Comp<LayoutElement>(e.gameObject);
+                le.minHeight = le.preferredHeight = 80;
+            }
+            CorregirTexto(e, "Nicol De Coll", "Nicoll De Coll");
+        }
+
+        var pie = Hijo(franja, "Pie");
+        pie.SetSiblingIndex(i++);
+        pie.localScale = Vector3.one;
+        var tPie = Comp<TextMeshProUGUI>(pie.gameObject);
+        if (string.IsNullOrEmpty(tPie.text)) tPie.text = "Dirección y Gestión de Videojuegos · 2026";
+        tPie.fontSize = 24;
+        tPie.fontStyle = FontStyles.Italic;
+        tPie.color = ColorTextoSecundario;
+        tPie.alignment = TextAlignmentOptions.Center;
+        tPie.raycastTarget = false;
+        CopiarFuente(tPie, titulo);
+        var lePie = Comp<LayoutElement>(pie.gameObject);
+        lePie.minHeight = lePie.preferredHeight = 70;
+
+        contAtras.SetSiblingIndex(i);
+        contAtras.localScale = Vector3.one;
+        var leA = Comp<LayoutElement>(contAtras.gameObject);
+        leA.minHeight = leA.preferredHeight = 140;
+        if (atras != null)
+        {
+            var art = (RectTransform)atras.transform;
+            art.SetParent(contAtras, false);
+            art.anchorMin = art.anchorMax = new Vector2(0.5f, 0.5f);
+            art.pivot = new Vector2(0.5f, 0.5f);
+            art.anchoredPosition = new Vector2(0, -6);
+            art.sizeDelta = new Vector2(440, 96);
+            art.localScale = Vector3.one;
+            EstilizarFila(atras, 30, true, 0.6f, true);
+            CorregirTexto(art, "Atras", "Atrás");
+        }
+
+        EditorUtility.SetDirty(canvas);
+    }
+
+    static bool EsElemento(Transform h)
+    {
+        if (h.name == "Titulo" || h.name == "LineaTitulo" || h.name == "Pie" || h.name == "ContenedorAtras" || h.name == "BordeSuave" || h.name == "Version") return false;
+        return h.GetComponent<Button>() != null || h.GetComponent<TextMeshProUGUI>() != null;
+    }
+
+    static RectTransform ImagenDegradado(RectTransform padre, string nombre, string ruta, Color color)
+    {
+        var rt = Hijo(padre, nombre);
+        rt.localScale = Vector3.one;
+        var img = Comp<Image>(rt.gameObject);
+        img.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ruta);
+        img.type = Image.Type.Simple;
+        img.preserveAspect = false;
+        img.color = color;
+        img.raycastTarget = false;
+        return rt;
+    }
+
+    static void IgnorarLayout(RectTransform rt)
+    {
+        Comp<LayoutElement>(rt.gameObject).ignoreLayout = true;
+    }
+
+    static void LineaBajoTitulo(RectTransform franja, int indice, float ancho)
+    {
+        var linea = Hijo(franja, "LineaTitulo");
+        linea.SetSiblingIndex(indice);
+        linea.localScale = Vector3.one;
+        var le = Comp<LayoutElement>(linea.gameObject);
+        le.minHeight = le.preferredHeight = 36;
+        var raya = Hijo(linea, "Raya");
+        raya.anchorMin = raya.anchorMax = new Vector2(0.5f, 0.5f);
+        raya.pivot = new Vector2(0.5f, 0.5f);
+        raya.anchoredPosition = new Vector2(0, 6);
+        raya.sizeDelta = new Vector2(ancho, 2);
+        raya.localScale = Vector3.one;
+        var img = Comp<Image>(raya.gameObject);
+        img.sprite = null;
+        img.color = ColorLinea;
+        img.raycastTarget = false;
+    }
+
+    static void AparecerLento(GameObject go)
+    {
+        Comp<CanvasGroup>(go);
+        var ap = Comp<BotonAparicion>(go);
+        ap.retrasoInicial = 0.1f;
+        ap.duracion = 1.4f;
+        ap.desplazamiento = 0f;
+    }
+
+    static void CorregirTexto(Transform t, string antes, string despues)
+    {
+        foreach (var tx in t.GetComponentsInChildren<TextMeshProUGUI>(true))
+            if (tx.text.Trim() == antes) tx.text = despues;
+    }
+
+    static void CopiarFuente(TextMeshProUGUI destino, Transform modelo)
+    {
+        var m = modelo != null ? modelo.GetComponent<TextMeshProUGUI>() : null;
+        if (m != null && m.font != null) destino.font = m.font;
+    }
+
+    static void Icono(RectTransform padre, string nombre, string ruta, Vector2 pos, float tam)
+    {
+        var rt = Hijo(padre, nombre);
+        rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+        rt.pivot = new Vector2(0.5f, 0.5f);
+        rt.anchoredPosition = pos;
+        rt.sizeDelta = new Vector2(tam, tam);
+        rt.localScale = Vector3.one;
+        var img = Comp<Image>(rt.gameObject);
+        img.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ruta);
+        img.preserveAspect = true;
+        img.color = new Color(0.88f, 0.88f, 0.88f, 1f);
+        img.raycastTarget = false;
+    }
+
     static TextMeshProUGUI Texto(RectTransform padre, string nombre, Vector2 pos, Vector2 tam, float tamFuente, Color color, FontStyles estilo, float espaciado)
     {
         var rt = Hijo(padre, nombre);
@@ -774,7 +1015,6 @@ public static class EstiloCineMinimal
         return t;
     }
 
-    // Ancla un texto a lo ancho de la tarjeta, con margen de 24 a cada lado
     static void Anclar(RectTransform rt, Vector2 min, Vector2 max, Vector2 pos, float alto)
     {
         rt.anchorMin = min;
@@ -797,17 +1037,12 @@ public static class EstiloCineMinimal
         var t = Comp<TextMeshProUGUI>(trt.gameObject);
         t.text = texto;
         EstilizarFila(b, 32, true, 0.6f, true);
-        // dentro de pantallas sueltas no hay Layout Group que lo acomode
+
         var vlg = b.GetComponent<VerticalLayoutGroup>();
         if (vlg != null) vlg.padding = new RectOffset(40, 40, 18, 18);
         return b;
     }
 
-    // ---------------------------------------------------------------- Botones
-
-    /// conBorde = true: recuadro redondeado translúcido (decisiones del juego y pantallas de finales)
-    /// conBorde = false: solo texto centrado, sin fondo (menú principal, créditos y pausa)
-    /// mayusculas = true para menús y pausa; las opciones de la historia van en texto normal.
     static void EstilizarFila(Button b, float tamTexto, bool mayusculas = true, float retrasoInicial = 0.25f, bool conBorde = true)
     {
         b.transform.localScale = Vector3.one;
@@ -821,11 +1056,10 @@ public static class EstiloCineMinimal
         else
         {
             img.sprite = null;
-            img.color = new Color(1, 1, 1, 0.001f); // invisible pero sigue recibiendo toques
+            img.color = new Color(1, 1, 1, 0.001f);
         }
         img.raycastTarget = true;
 
-        // Quitar adornos del estilo anterior (flecha y línea)
         var flecha = b.transform.Find("Flecha");
         if (flecha != null) Object.DestroyImmediate(flecha.gameObject, true);
         var linea = b.transform.Find("Linea");
@@ -848,7 +1082,6 @@ public static class EstiloCineMinimal
             texto.transform.SetSiblingIndex(0);
         }
 
-        // Al tocar, el recuadro (o el texto, si no tiene recuadro) se apaga suavemente
         b.transition = Selectable.Transition.ColorTint;
         b.targetGraphic = conBorde || texto == null ? (Graphic)img : texto;
         var cols = b.colors;
@@ -864,7 +1097,6 @@ public static class EstiloCineMinimal
         le.minHeight = conBorde ? 84 : 100;
         le.preferredHeight = -1;
 
-        // El botón crece con su texto (las opciones largas pueden ocupar dos líneas)
         var vlg = Comp<VerticalLayoutGroup>(b.gameObject);
         vlg.padding = conBorde ? new RectOffset(40, 40, 18, 18) : new RectOffset(24, 24, 22, 22);
         vlg.childAlignment = TextAnchor.MiddleCenter;
@@ -873,7 +1105,6 @@ public static class EstiloCineMinimal
         vlg.childForceExpandWidth = true;
         vlg.childForceExpandHeight = false;
 
-        // Aparecer con fade
         Comp<CanvasGroup>(b.gameObject);
         var ap = Comp<BotonAparicion>(b.gameObject);
         ap.retrasoInicial = retrasoInicial;
@@ -891,7 +1122,7 @@ public static class EstiloCineMinimal
             if (b != null)
             {
                 ((RectTransform)b.transform).sizeDelta = new Vector2(1200, 90);
-                // Decisiones: con recuadro, así no se confunden con el texto
+
                 EstilizarFila(b, 32, false, 0.35f, true);
                 PrefabUtility.SaveAsPrefabAsset(raiz, PrefabBoton);
             }
@@ -901,8 +1132,6 @@ public static class EstiloCineMinimal
             PrefabUtility.UnloadPrefabContents(raiz);
         }
     }
-
-    // ---------------------------------------------------------------- Utilidades
 
     static T Comp<T>(GameObject go) where T : Component
     {
@@ -915,13 +1144,12 @@ public static class EstiloCineMinimal
         var existente = padre.Find(nombre);
         if (existente != null) return (RectTransform)existente;
         var go = new GameObject(nombre, typeof(RectTransform));
-        go.layer = 5; // UI
+        go.layer = 5;
         var rt = (RectTransform)go.transform;
         rt.SetParent(padre, false);
         return rt;
     }
 
-    // ¿El botón llama a este método en su OnClick (configurado en el Inspector)?
     static bool Llama(Button b, string metodo)
     {
         for (int i = 0; i < b.onClick.GetPersistentEventCount(); i++)
