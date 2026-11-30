@@ -177,6 +177,10 @@ public static class EstiloCineMinimal
         fm.fondos = CargarFondos();
         EditorUtility.SetDirty(fm);
 
+        var maquina = Comp<MaquinaDeEscribir>(gm);
+        maquina.textAdventure = ta;
+        EditorUtility.SetDirty(maquina);
+
         var personajes = Hijo(raiz, "Personajes");
         Estirar(personajes);
         personajes.SetSiblingIndex(1);
@@ -393,7 +397,7 @@ public static class EstiloCineMinimal
                 trt.localScale = Vector3.one;
                 trt.anchorMin = trt.anchorMax = new Vector2(0.5f, 0.5f);
                 trt.pivot = new Vector2(0.5f, 0.5f);
-                trt.anchoredPosition = new Vector2(0, 280);
+                trt.anchoredPosition = new Vector2(0, 320);
                 trt.sizeDelta = new Vector2(900, 140);
                 titulo.fontSize = 72;
                 titulo.enableAutoSizing = false;
@@ -402,7 +406,9 @@ public static class EstiloCineMinimal
                 titulo.characterSpacing = 8;
             }
 
-            float y = 60;
+            CrearSliderVolumen((RectTransform)panel, titulo, new Vector2(0, 165));
+
+            float y = 30;
             foreach (var b in botones)
             {
                 var bt = (RectTransform)b.transform;
@@ -913,6 +919,93 @@ public static class EstiloCineMinimal
         }
 
         EditorUtility.SetDirty(canvas);
+    }
+
+    static void CrearSliderVolumen(RectTransform panel, TextMeshProUGUI modeloFuente, Vector2 pos)
+    {
+        var grupo = Hijo(panel, "Volumen");
+        grupo.anchorMin = grupo.anchorMax = new Vector2(0.5f, 0.5f);
+        grupo.pivot = new Vector2(0.5f, 0.5f);
+        grupo.anchoredPosition = pos;
+        grupo.sizeDelta = new Vector2(620, 100);
+        grupo.localScale = Vector3.one;
+
+        var et = Hijo(grupo, "Etiqueta");
+        et.anchorMin = et.anchorMax = new Vector2(0.5f, 1);
+        et.pivot = new Vector2(0.5f, 1);
+        et.anchoredPosition = Vector2.zero;
+        et.sizeDelta = new Vector2(620, 44);
+        et.localScale = Vector3.one;
+        var tEt = Comp<TextMeshProUGUI>(et.gameObject);
+        tEt.text = "Música";
+        tEt.fontSize = 28;
+        tEt.fontStyle = FontStyles.UpperCase;
+        tEt.characterSpacing = 12;
+        tEt.color = ColorTextoSecundario;
+        tEt.alignment = TextAlignmentOptions.Center;
+        tEt.raycastTarget = false;
+        if (modeloFuente != null && modeloFuente.font != null) tEt.font = modeloFuente.font;
+
+        var existente = grupo.Find("Slider");
+        Slider slider;
+        if (existente != null) slider = existente.GetComponent<Slider>();
+        else
+        {
+            var recursos = new DefaultControls.Resources
+            {
+                standard = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd"),
+                background = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Background.psd"),
+                knob = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Knob.psd"),
+            };
+            var go = DefaultControls.CreateSlider(recursos);
+            go.name = "Slider";
+            go.layer = 5;
+            foreach (var t in go.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = 5;
+            go.transform.SetParent(grupo, false);
+            slider = go.GetComponent<Slider>();
+        }
+
+        var srt = (RectTransform)slider.transform;
+        srt.anchorMin = srt.anchorMax = new Vector2(0.5f, 0);
+        srt.pivot = new Vector2(0.5f, 0);
+        srt.anchoredPosition = new Vector2(0, 8);
+        srt.sizeDelta = new Vector2(480, 36);
+        srt.localScale = Vector3.one;
+        slider.minValue = 0f;
+        slider.maxValue = 1f;
+        slider.value = 1f;
+        var nav = slider.navigation;
+        nav.mode = Navigation.Mode.None;
+        slider.navigation = nav;
+
+        var fondo = srt.Find("Background");
+        if (fondo != null)
+        {
+            var img = fondo.GetComponent<Image>();
+            img.color = new Color(1f, 1f, 1f, 0.15f);
+            var rf = (RectTransform)fondo;
+            rf.anchorMin = new Vector2(0, 0.5f);
+            rf.anchorMax = new Vector2(1, 0.5f);
+            rf.sizeDelta = new Vector2(0, 6);
+        }
+        if (slider.fillRect != null)
+        {
+            slider.fillRect.GetComponent<Image>().color = new Color(0.92f, 0.92f, 0.92f, 0.85f);
+            var area = (RectTransform)slider.fillRect.parent;
+            area.anchorMin = new Vector2(0, 0.5f);
+            area.anchorMax = new Vector2(1, 0.5f);
+            area.sizeDelta = new Vector2(-20, 6);
+        }
+        if (slider.handleRect != null)
+        {
+            var h = slider.handleRect.GetComponent<Image>();
+            h.color = Color.white;
+            slider.handleRect.sizeDelta = new Vector2(34, 0);
+            slider.targetGraphic = h;
+        }
+
+        Comp<VolumenSlider>(slider.gameObject);
+        EditorUtility.SetDirty(slider);
     }
 
     static bool EsElemento(Transform h)

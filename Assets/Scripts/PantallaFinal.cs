@@ -73,6 +73,6 @@ public class PantallaFinal : MonoBehaviour
     void IrAlMenu()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(escenaMenu);
+        TransicionEscena.Cargar(escenaMenu);
     }
 }

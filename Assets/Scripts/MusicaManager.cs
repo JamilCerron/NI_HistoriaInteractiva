@@ -34,6 +34,8 @@ public class MusicaManager : MonoBehaviour
 
     AudioSource[] fuentes;
     AudioClip clipActual;
+    float volumenClip;
+    const string ClaveVolumen = "volumen_musica";
     string ultimoFondo;
     Coroutine rutina;
 
@@ -52,6 +54,7 @@ public class MusicaManager : MonoBehaviour
         if (Instancia != null && Instancia != this) { Destroy(gameObject); return; }
         Instancia = this;
         DontDestroyOnLoad(gameObject);
+        volumenGeneral = PlayerPrefs.GetFloat(ClaveVolumen, volumenGeneral);
         fuentes = new[] { NuevaFuente(), NuevaFuente() };
         SceneManager.sceneLoaded += AlCargarEscena;
     }
@@ -100,6 +103,19 @@ public class MusicaManager : MonoBehaviour
         return false;
     }
 
+    public float VolumenMusica
+    {
+        get => volumenGeneral;
+        set
+        {
+            volumenGeneral = Mathf.Clamp01(value);
+            PlayerPrefs.SetFloat(ClaveVolumen, volumenGeneral);
+            if (rutina == null)
+                foreach (var f in fuentes)
+                    if (f.clip != null && f.clip == clipActual) f.volume = volumenClip * volumenGeneral;
+        }
+    }
+
     public void TocarMenu()
     {
         Tocar(musicaMenu, volumenMenu);
@@ -135,10 +151,11 @@ public class MusicaManager : MonoBehaviour
         if (clip == clipActual && clip != null) return;
         clipActual = clip;
         if (rutina != null) StopCoroutine(rutina);
-        rutina = StartCoroutine(Fundido(clip, volumen * volumenGeneral));
+        volumenClip = volumen;
+        rutina = StartCoroutine(Fundido(clip));
     }
 
-    IEnumerator Fundido(AudioClip clip, float meta)
+    IEnumerator Fundido(AudioClip clip)
     {
         AudioSource destino = null;
         if (clip != null)
@@ -162,6 +179,7 @@ public class MusicaManager : MonoBehaviour
         {
             t += Time.unscaledDeltaTime;
             float k = Mathf.SmoothStep(0f, 1f, t / duracionFundido);
+            float meta = volumenClip * volumenGeneral;
             for (int i = 0; i < fuentes.Length; i++)
                 fuentes[i].volume = Mathf.Lerp(inicio[i], fuentes[i] == destino ? meta : 0f, k);
             yield return null;
@@ -169,7 +187,7 @@ public class MusicaManager : MonoBehaviour
 
         foreach (var f in fuentes)
         {
-            if (f == destino) { f.volume = meta; continue; }
+            if (f == destino) { f.volume = volumenClip * volumenGeneral; continue; }
             f.volume = 0f;
             f.Stop();
             f.clip = null;

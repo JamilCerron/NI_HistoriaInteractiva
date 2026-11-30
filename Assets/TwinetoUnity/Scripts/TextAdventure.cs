@@ -299,7 +299,7 @@ namespace SimpleTwineDialogue
                 CrearBoton("Volver al menú", () =>
                 {
                     Time.timeScale = 1;
-                    SceneManager.LoadScene(escenaMenu);
+                    TransicionEscena.Cargar(escenaMenu);
                 });
             }
 
