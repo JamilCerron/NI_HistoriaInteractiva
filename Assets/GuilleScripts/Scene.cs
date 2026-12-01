@@ -6,7 +6,7 @@ public class Scene : MonoBehaviour
     [SerializeField] private string sceneName;
     public void CambiarEscena(string nombreEscena)
     {
-        SceneManager.LoadScene(sceneName);
+        TransicionEscena.Cargar(sceneName);
         Time.timeScale = 1;
     }
 }
