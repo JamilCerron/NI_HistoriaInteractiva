@@ -44,47 +44,47 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1fd9e288c0ccbe8459dfcb40ee88d94c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MusicaManager
-  musicaMenu: {fileID: 0}
+  musicaMenu: {fileID: 8300000, guid: 5927fde129f6aff4db6840a86ab88df4, type: 3}
   volumenMenu: 0.7
   escenasDeMenu:
   - MainMenu
   - Creditos
   sonidosFondo:
   - etiqueta: bosque
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 809004af3d746cd46af846051455b2dd, type: 3}
     volumen: 1
   - etiqueta: cabana
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: a375c1150a364d94880d8457ddcc7a95, type: 3}
     volumen: 1
   - etiqueta: claro
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: ed5fc1fc22fb192448fe9e57e3c5d09e, type: 3}
     volumen: 1
   - etiqueta: cuarto
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 632a0fbd541b1bd41902346ed4806aa0, type: 3}
     volumen: 1
   - etiqueta: cueva
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: cab72d544f891c947a87b25f201a58d0, type: 3}
     volumen: 1
   - etiqueta: granero
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: fdc34ff56cac69b46b030795cb63a4f3, type: 3}
     volumen: 1
   - etiqueta: granja
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: fdc34ff56cac69b46b030795cb63a4f3, type: 3}
     volumen: 1
   - etiqueta: niebla_menu
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 5927fde129f6aff4db6840a86ab88df4, type: 3}
     volumen: 1
   - etiqueta: pantano
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 0822cdb46bf6a8b4fbb6ba34b1129837, type: 3}
     volumen: 1
   - etiqueta: trinchera
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: eeb6f2bd9c16ce5459ed1602b94785c6, type: 3}
     volumen: 1
   - etiqueta: vacio-blanco
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: ed5fc1fc22fb192448fe9e57e3c5d09e, type: 3}
     volumen: 1
   - etiqueta: vacio-negro
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 28ebdaffa8c447245bd5d9f3f609e38b, type: 3}
     volumen: 1
   silencioSiNoHaySonido: 0
   volumenGeneral: 1
