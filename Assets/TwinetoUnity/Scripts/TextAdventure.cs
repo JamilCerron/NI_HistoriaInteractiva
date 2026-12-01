@@ -143,6 +143,21 @@ namespace SimpleTwineDialogue
                 }
             } else {
                 // Load from local StreamingAssets folder
+                // En Android (y WebGL) StreamingAssets está dentro del APK: no se puede leer con File, hay que usar UnityWebRequest
+                if (filePath.Contains("://"))
+                {
+                    UnityWebRequest request = UnityWebRequest.Get(filePath);
+                    yield return request.SendWebRequest();
+                    if (request.result != UnityWebRequest.Result.Success)
+                    {
+                        Debug.LogError("No se pudo leer la historia: " + filePath + " — " + request.error);
+                        yield break;
+                    }
+                    passages = tweeParser.ParseTweeFileFromText(request.downloadHandler.text);
+                    CheckForStartPassage();
+                    yield break;
+                }
+
                 if (File.Exists(filePath))
                 {
                     string text = File.ReadAllText(filePath, Encoding.UTF8);
